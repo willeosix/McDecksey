@@ -1,8 +1,8 @@
 # McDecksey
 
-**Strategy-consulting and business-case-competition slide compiler for AI coding agents.**
+**McKinsey-inspired strategy-consulting and business-analysis slide compiler for AI coding agents.**
 
-McDecksey turns raw notes, case prompts, and financial data into clean, editable **16:9 widescreen decks** for both **Microsoft PowerPoint (`.pptx`)** and **Google Slides** from a single JSON specification. Instead of fighting fragile slide templates or hand-positioning boxes, your agent recommends the right business frameworks first, compiles deterministic geometry onto a 12-column snap grid, and validates every slide for overlap and canvas bounds before you ever open the file.
+McDecksey turns raw notes, executive briefs, and financial data into clean, editable **16:9 widescreen decks** for both **Microsoft PowerPoint (`.pptx`)** and **Google Slides** from a single JSON specification. Instead of fighting fragile slide templates or hand-positioning boxes, your agent recommends the right business frameworks first, compiles deterministic geometry onto a 12-column snap grid, and validates every slide for overlap and canvas bounds before you ever open the file.
 
 <p align="center">
   <img src="docs/assets/slide_cover.png" alt="Thesis-Driven Dark Cover Slide" width="48%" />
@@ -32,7 +32,7 @@ Most AI slide generators either output generic bullet lists or rasterize slides 
 
 ```mermaid
 flowchart LR
-    A["Raw Prompt, Case Notes,<br/>or Financial Data"] --> B["1. Framework Recommender<br/>(diagram_decision_matrix.md)"]
+    A["Raw Prompt, Research Notes,<br/>or Financial Data"] --> B["1. Framework Recommender<br/>(diagram_decision_matrix.md)"]
     B -->|"User confirms outline,<br/>diagrams & palette"| C["2. Author deck_spec.json<br/>(22 Archetypes + 9 Charts)"]
     T["Optional: PDF Corpus<br/>(extract_tokens.py)"] -.->|"Custom style_tokens.json"| D
     C --> D["3. Deterministic Compiler<br/>(build_deck.py -> DeckIR)"]
@@ -61,13 +61,13 @@ flowchart TD
 
 ## Slide Archetypes & Consulting Charts
 
-McDecksey ships with **22 slide archetypes** and **9 native chart types**, covering executive strategy decks and business-case competitions:
+McDecksey ships with **22 slide archetypes** and **9 native chart types**, covering McKinsey-inspired executive decks and clean corporate business analysis:
 
 | Category | Built-in Archetypes & Charts |
 | :--- | :--- |
 | **Structure & Synthesis** | `cover_dark`, `cover_light`, `section_divider`, `executive_summary` (SCR), `multi_column` (composable 12-grid), `kpi_metric_callouts` |
 | **Quantitative Charts (`chart_exhibit`)** | `waterfall`, `marimekko`, `scatter_quadrant`, `clustered_column`, `stacked_column`, `100_stacked_column`, `horizontal_bar`, `line` (with forecast shading), `donut` (with center KPI) |
-| **Business Analysis & Case Frameworks** | `diagram_porters_five_forces`, `diagram_matrix_3x3` (GE-McKinsey & Risk Heatmap), `diagram_tam_sam_som`, `diagram_funnel`, `diagram_swot_tows`, `diagram_business_model_canvas`, `diagram_fishbone`, `diagram_hub_and_spoke` (McKinsey 7S / Ecosystem) |
+| **Business Analysis Frameworks** | `diagram_porters_five_forces`, `diagram_matrix_3x3` (GE-McKinsey & Risk Heatmap), `diagram_tam_sam_som`, `diagram_funnel`, `diagram_swot_tows`, `diagram_business_model_canvas`, `diagram_fishbone`, `diagram_hub_and_spoke` (McKinsey 7S / Ecosystem) |
 | **Operations & Execution** | `diagram_process_chevrons`, `diagram_issue_tree`, `diagram_matrix_2x2`, `diagram_layered_stack`, `diagram_transformation_shift` (`From -> To`), `diagram_gantt_roadmap`, `comparison_table` (with native vector Harvey Balls & status pills) |
 
 <p align="center">
@@ -97,7 +97,7 @@ Pass `--palette <name>` (or set `meta.palette` in `deck_spec.json`), or override
 | `luxury_gold_navy` | `#0A1172` | `#B8860B` | `#FFD700` | Luxury retail, private wealth, executive galas |
 | `modern_gradient` | `#4B0082` | `#9400D3` | `#FF007F` | Consumer apps, AI launches, youth brands |
 | `neutral_bold_accent` | `#333333` | `#FF5733` | `#666666` | Operations, marketing, focused single-accent decks |
-| `watermelon_sorbet` | `#073B4C` | `#118AB2` | `#EF476F` | Growth strategy, consumer tech, case competitions |
+| `watermelon_sorbet` | `#073B4C` | `#118AB2` | `#EF476F` | Growth strategy, consumer tech, clean corporate |
 | `autumn_harvest` | `#202C39` | `#D87236` | `#F29559` | Industrials, real estate, logistics, energy |
 | `mint_chocolate` | `#414535` | `#618985` | `#C19875` | CPG, F&B, retail, hospitality |
 | `oceanic_blue_symphony` | `#21295C` | `#1C77C3` | `#397F7F` | Fintech, telecom, policy, healthcare |
