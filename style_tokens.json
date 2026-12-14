@@ -1,0 +1,2340 @@
+{
+  "meta": {
+    "system_name": "McDecksey Corporate Slide Design System",
+    "brand_family": "Executive Strategy Consulting",
+    "version": "1.0.0",
+    "extracted_at": "2026-12-13T11:46:52Z",
+    "extractor": "extract_tokens.py (pypdf + pdfplumber) + 4-shard multimodal visual audit",
+    "corpus_stats": {
+      "pdfs_scanned": 94,
+      "pdfs_failed": 1,
+      "total_pages_in_corpus": 4482,
+      "full_audit_landscape_pages": 4392,
+      "full_audit_portrait_pages": 114,
+      "pages_scanned": 1870,
+      "landscape_pages": 1843,
+      "portrait_pages": 27,
+      "widescreen_16x9_pages": 980,
+      "other_landscape_pages": 840
+    }
+  },
+  "canvas": {
+    "default_theme": "modern_16x9",
+    "widescreen_16x9": {
+      "width_in": 13.3333,
+      "height_in": 7.5,
+      "width_pt": 960.0,
+      "height_pt": 540.0,
+      "width_emu": 12192000,
+      "height_emu": 6858000,
+      "aspect_ratio": "16:9"
+    },
+    "google_slides_16x9": {
+      "width_in": 10.0,
+      "height_in": 5.625,
+      "width_pt": 720,
+      "height_pt": 405,
+      "width_emu": 9144000,
+      "height_emu": 5143500,
+      "scale_from_pptx_16x9": 0.75,
+      "aspect_ratio": "16:9"
+    },
+    "observed_page_sizes_pt": [
+      {
+        "width_pt": 960.0,
+        "height_pt": 540.0,
+        "aspect_class": "16:9",
+        "page_count": 795
+      },
+      {
+        "width_pt": 705.6,
+        "height_pt": 529.2,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 414
+      },
+      {
+        "width_pt": 792.0,
+        "height_pt": 612.0,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 138
+      },
+      {
+        "width_pt": 940.9,
+        "height_pt": 529.2,
+        "aspect_class": "16:9",
+        "page_count": 85
+      },
+      {
+        "width_pt": 842.0,
+        "height_pt": 595.0,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 75
+      },
+      {
+        "width_pt": 841.9,
+        "height_pt": 595.3,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 75
+      },
+      {
+        "width_pt": 720.0,
+        "height_pt": 405.0,
+        "aspect_class": "16:9",
+        "page_count": 58
+      },
+      {
+        "width_pt": 704.0,
+        "height_pt": 527.0,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 34
+      },
+      {
+        "width_pt": 720.0,
+        "height_pt": 540.0,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 27
+      },
+      {
+        "width_pt": 704.0,
+        "height_pt": 528.0,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 27
+      },
+      {
+        "width_pt": 792.0,
+        "height_pt": 610.6,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 25
+      },
+      {
+        "width_pt": 1057.3,
+        "height_pt": 595.3,
+        "aspect_class": "16:9",
+        "page_count": 25
+      },
+      {
+        "width_pt": 791.0,
+        "height_pt": 610.6,
+        "aspect_class": "legacy_4x3_normalized_to_16x9",
+        "page_count": 24
+      },
+      {
+        "width_pt": 1020.5,
+        "height_pt": 680.3,
+        "aspect_class": "landscape_other",
+        "page_count": 23
+      },
+      {
+        "width_pt": 612.0,
+        "height_pt": 792.0,
+        "aspect_class": "portrait_report",
+        "page_count": 22
+      }
+    ]
+  },
+  "colors": {
+    "backgrounds": {
+      "canvas_light": "#FFFFFF",
+      "canvas_dark": "#051C2C",
+      "canvas_tinted": "#E6E6E6",
+      "callout_bg": "#EEF4FF",
+      "callout_dark_bg": "#0A2540",
+      "card_bg": "#F4F6F9",
+      "panel_muted_bg": "#E6E6E6",
+      "section_divider_bg": "#051C2C"
+    },
+    "text": {
+      "primary": "#051C2C",
+      "pure_black": "#000000",
+      "body": "#1F2937",
+      "secondary": "#4B5563",
+      "muted": "#64748B",
+      "on_dark": "#FFFFFF",
+      "on_dark_muted": "#C5CED8",
+      "accent": "#2251FF",
+      "accent_on_dark": "#00A9F4",
+      "footnote": "#64748B",
+      "slide_number": "#64748B"
+    },
+    "accents": {
+      "primary": "#2251FF",
+      "electric_blue": "#2251FF",
+      "deep_navy": "#051C2C",
+      "royal_blue": "#061F79",
+      "mid_blue": "#0065BD",
+      "bright_blue": "#2251FF",
+      "cyan": "#00A9F4",
+      "ice_cyan": "#AAE6F0",
+      "teal": "#0F766E",
+      "positive": "#0F766E",
+      "negative": "#C0392B",
+      "coral_alert": "#E5546C",
+      "warning": "#B45309",
+      "neutral_dark": "#334155",
+      "neutral_mid": "#94A3B8",
+      "neutral_light": "#E2E8F0"
+    },
+    "chart_palettes": {
+      "sequential": [
+        "#051C2C",
+        "#061F79",
+        "#0065BD",
+        "#2251FF",
+        "#00A9F4",
+        "#AAE6F0"
+      ],
+      "categorical": [
+        "#051C2C",
+        "#2251FF",
+        "#00A9F4",
+        "#5B6B7C",
+        "#94A3B8",
+        "#C5CED8"
+      ],
+      "focal_vs_muted": {
+        "focal_primary": "#2251FF",
+        "focal_secondary": "#051C2C",
+        "focal_cyan": "#00A9F4",
+        "muted_primary": "#C5CED8",
+        "muted_secondary": "#94A3B8",
+        "muted_light": "#E2E8F0"
+      },
+      "positive_negative_bridge": {
+        "start_total": "#051C2C",
+        "positive": "#2251FF",
+        "negative": "#C0392B",
+        "subtotal": "#0A3161",
+        "end_total": "#051C2C",
+        "connector": "#8A99A8"
+      },
+      "borders_and_rules": {
+        "header_rule": "#051C2C",
+        "axis_line": "#64748B",
+        "gridline": "#E2E8F0",
+        "card_border": "#D0D7DE",
+        "table_header_rule": "#051C2C",
+        "table_row_rule": "#D0D7DE",
+        "callout_border": "#2251FF",
+        "connector_line": "#64748B"
+      },
+      "table_fills": {
+        "header_dark_bg": "#051C2C",
+        "header_light_bg": "#FFFFFF",
+        "row_even_bg": "#FFFFFF",
+        "row_odd_bg": "#F8FAFC",
+        "highlight_bg": "#EEF4FF",
+        "total_row_bg": "#E8EEF5",
+        "harvey_filled": "#051C2C",
+        "harvey_empty": "#FFFFFF",
+        "harvey_stroke": "#051C2C"
+      }
+    },
+    "extracted_frequencies": {
+      "page_backgrounds": [
+        {
+          "hex": "#FFFFFF",
+          "count": 1333,
+          "share_pct": 82.13
+        },
+        {
+          "hex": "#051C2C",
+          "count": 198,
+          "share_pct": 12.2
+        },
+        {
+          "hex": "#031119",
+          "count": 21,
+          "share_pct": 1.29
+        },
+        {
+          "hex": "#000000",
+          "count": 15,
+          "share_pct": 0.92
+        },
+        {
+          "hex": "#002960",
+          "count": 10,
+          "share_pct": 0.62
+        },
+        {
+          "hex": "#15B4E1",
+          "count": 9,
+          "share_pct": 0.55
+        },
+        {
+          "hex": "#00ADEF",
+          "count": 8,
+          "share_pct": 0.49
+        },
+        {
+          "hex": "#0077C8",
+          "count": 3,
+          "share_pct": 0.18
+        },
+        {
+          "hex": "#1E428B",
+          "count": 3,
+          "share_pct": 0.18
+        },
+        {
+          "hex": "#91AFFF",
+          "count": 3,
+          "share_pct": 0.18
+        },
+        {
+          "hex": "#99ACD8",
+          "count": 3,
+          "share_pct": 0.18
+        },
+        {
+          "hex": "#0065CC",
+          "count": 2,
+          "share_pct": 0.12
+        }
+      ],
+      "text_colors": [
+        {
+          "hex": "#000000",
+          "count": 1096932,
+          "share_pct": 67.28
+        },
+        {
+          "hex": "#FFFFFF",
+          "count": 290599,
+          "share_pct": 17.82
+        },
+        {
+          "hex": "#002960",
+          "count": 61676,
+          "share_pct": 3.78
+        },
+        {
+          "hex": "#808080",
+          "count": 39694,
+          "share_pct": 2.43
+        },
+        {
+          "hex": "#051C2C",
+          "count": 14912,
+          "share_pct": 0.91
+        },
+        {
+          "hex": "#4D4D4D",
+          "count": 11269,
+          "share_pct": 0.69
+        },
+        {
+          "hex": "#0065BD",
+          "count": 10431,
+          "share_pct": 0.64
+        },
+        {
+          "hex": "#00A9F4",
+          "count": 9024,
+          "share_pct": 0.55
+        },
+        {
+          "hex": "#00ADEF",
+          "count": 8008,
+          "share_pct": 0.49
+        },
+        {
+          "hex": "#00295F",
+          "count": 5818,
+          "share_pct": 0.36
+        },
+        {
+          "hex": "#006983",
+          "count": 5566,
+          "share_pct": 0.34
+        },
+        {
+          "hex": "#0066CC",
+          "count": 5127,
+          "share_pct": 0.31
+        },
+        {
+          "hex": "#105482",
+          "count": 4441,
+          "share_pct": 0.27
+        },
+        {
+          "hex": "#0082C7",
+          "count": 4206,
+          "share_pct": 0.26
+        },
+        {
+          "hex": "#2251FF",
+          "count": 3690,
+          "share_pct": 0.23
+        }
+      ],
+      "vector_fills": [
+        {
+          "hex": "#FFFFFF",
+          "count": 20316,
+          "share_pct": 13.15
+        },
+        {
+          "hex": "#000000",
+          "count": 15347,
+          "share_pct": 9.94
+        },
+        {
+          "hex": "#0A3655",
+          "count": 8240,
+          "share_pct": 5.33
+        },
+        {
+          "hex": "#00A9F4",
+          "count": 7107,
+          "share_pct": 4.6
+        },
+        {
+          "hex": "#051C2C",
+          "count": 6709,
+          "share_pct": 4.34
+        },
+        {
+          "hex": "#EAEAEA",
+          "count": 6063,
+          "share_pct": 3.93
+        },
+        {
+          "hex": "#808080",
+          "count": 5596,
+          "share_pct": 3.62
+        },
+        {
+          "hex": "#E6E6E6",
+          "count": 4753,
+          "share_pct": 3.08
+        },
+        {
+          "hex": "#D0D0D0",
+          "count": 4735,
+          "share_pct": 3.07
+        },
+        {
+          "hex": "#FABE78",
+          "count": 4448,
+          "share_pct": 2.88
+        },
+        {
+          "hex": "#DCDCDC",
+          "count": 3537,
+          "share_pct": 2.29
+        },
+        {
+          "hex": "#002960",
+          "count": 2974,
+          "share_pct": 1.93
+        },
+        {
+          "hex": "#2251FF",
+          "count": 2820,
+          "share_pct": 1.83
+        },
+        {
+          "hex": "#04495A",
+          "count": 2090,
+          "share_pct": 1.35
+        },
+        {
+          "hex": "#A6A6A6",
+          "count": 2076,
+          "share_pct": 1.34
+        },
+        {
+          "hex": "#0065BD",
+          "count": 1868,
+          "share_pct": 1.21
+        },
+        {
+          "hex": "#C7E0FB",
+          "count": 1817,
+          "share_pct": 1.18
+        },
+        {
+          "hex": "#FDE5C9",
+          "count": 1772,
+          "share_pct": 1.15
+        },
+        {
+          "hex": "#FF8600",
+          "count": 1667,
+          "share_pct": 1.08
+        },
+        {
+          "hex": "#00ADEF",
+          "count": 1448,
+          "share_pct": 0.94
+        }
+      ],
+      "vector_strokes": [
+        {
+          "hex": "#000000",
+          "count": 47159,
+          "share_pct": 24.71
+        },
+        {
+          "hex": "#FFFFFF",
+          "count": 45585,
+          "share_pct": 23.89
+        },
+        {
+          "hex": "#B3B3B3",
+          "count": 22160,
+          "share_pct": 11.61
+        },
+        {
+          "hex": "#051C2C",
+          "count": 20608,
+          "share_pct": 10.8
+        },
+        {
+          "hex": "#808080",
+          "count": 5495,
+          "share_pct": 2.88
+        },
+        {
+          "hex": "#15B4E1",
+          "count": 5256,
+          "share_pct": 2.75
+        },
+        {
+          "hex": "#7F7F7F",
+          "count": 4183,
+          "share_pct": 2.19
+        },
+        {
+          "hex": "#00A9F4",
+          "count": 3708,
+          "share_pct": 1.94
+        },
+        {
+          "hex": "#F2F2F2",
+          "count": 2978,
+          "share_pct": 1.56
+        },
+        {
+          "hex": "#F1F2EE",
+          "count": 2396,
+          "share_pct": 1.26
+        },
+        {
+          "hex": "#002960",
+          "count": 2319,
+          "share_pct": 1.22
+        },
+        {
+          "hex": "#D0D0D0",
+          "count": 1815,
+          "share_pct": 0.95
+        },
+        {
+          "hex": "#D1D3D4",
+          "count": 1641,
+          "share_pct": 0.86
+        },
+        {
+          "hex": "#0065BD",
+          "count": 1300,
+          "share_pct": 0.68
+        },
+        {
+          "hex": "#03103C",
+          "count": 1028,
+          "share_pct": 0.54
+        }
+      ],
+      "pypdf_stream_fills": [
+        {
+          "hex": "#000000",
+          "count": 39279,
+          "share_pct": 45.94
+        },
+        {
+          "hex": "#FFFFFF",
+          "count": 16792,
+          "share_pct": 19.64
+        },
+        {
+          "hex": "#002960",
+          "count": 3681,
+          "share_pct": 4.31
+        },
+        {
+          "hex": "#051C2C",
+          "count": 2002,
+          "share_pct": 2.34
+        },
+        {
+          "hex": "#00A9F4",
+          "count": 1813,
+          "share_pct": 2.12
+        },
+        {
+          "hex": "#808080",
+          "count": 1396,
+          "share_pct": 1.63
+        },
+        {
+          "hex": "#0065BD",
+          "count": 708,
+          "share_pct": 0.83
+        },
+        {
+          "hex": "#2251FF",
+          "count": 695,
+          "share_pct": 0.81
+        },
+        {
+          "hex": "#E6E6E6",
+          "count": 444,
+          "share_pct": 0.52
+        },
+        {
+          "hex": "#00ADEF",
+          "count": 408,
+          "share_pct": 0.48
+        },
+        {
+          "hex": "#0082C7",
+          "count": 361,
+          "share_pct": 0.42
+        },
+        {
+          "hex": "#00813B",
+          "count": 360,
+          "share_pct": 0.42
+        },
+        {
+          "hex": "#105482",
+          "count": 349,
+          "share_pct": 0.41
+        },
+        {
+          "hex": "#C7E0FB",
+          "count": 339,
+          "share_pct": 0.4
+        },
+        {
+          "hex": "#0066CC",
+          "count": 338,
+          "share_pct": 0.4
+        },
+        {
+          "hex": "#061F79",
+          "count": 329,
+          "share_pct": 0.38
+        },
+        {
+          "hex": "#A6A6A6",
+          "count": 292,
+          "share_pct": 0.34
+        },
+        {
+          "hex": "#007FB7",
+          "count": 280,
+          "share_pct": 0.33
+        },
+        {
+          "hex": "#00295F",
+          "count": 247,
+          "share_pct": 0.29
+        },
+        {
+          "hex": "#D9D9D9",
+          "count": 238,
+          "share_pct": 0.28
+        }
+      ],
+      "pypdf_stream_strokes": [
+        {
+          "hex": "#000000",
+          "count": 28675,
+          "share_pct": 51.92
+        },
+        {
+          "hex": "#FFFFFF",
+          "count": 12839,
+          "share_pct": 23.24
+        },
+        {
+          "hex": "#002960",
+          "count": 2878,
+          "share_pct": 5.21
+        },
+        {
+          "hex": "#808080",
+          "count": 1790,
+          "share_pct": 3.24
+        },
+        {
+          "hex": "#051C2C",
+          "count": 1122,
+          "share_pct": 2.03
+        },
+        {
+          "hex": "#7F7F7F",
+          "count": 893,
+          "share_pct": 1.62
+        },
+        {
+          "hex": "#00A9F4",
+          "count": 687,
+          "share_pct": 1.24
+        },
+        {
+          "hex": "#4791AB",
+          "count": 607,
+          "share_pct": 1.1
+        },
+        {
+          "hex": "#0065BD",
+          "count": 504,
+          "share_pct": 0.91
+        },
+        {
+          "hex": "#D0D0D0",
+          "count": 389,
+          "share_pct": 0.7
+        },
+        {
+          "hex": "#0082C7",
+          "count": 354,
+          "share_pct": 0.64
+        },
+        {
+          "hex": "#105482",
+          "count": 333,
+          "share_pct": 0.6
+        },
+        {
+          "hex": "#B3B3B3",
+          "count": 302,
+          "share_pct": 0.55
+        },
+        {
+          "hex": "#0066CC",
+          "count": 261,
+          "share_pct": 0.47
+        },
+        {
+          "hex": "#C7E0FB",
+          "count": 241,
+          "share_pct": 0.44
+        }
+      ]
+    }
+  },
+  "typography": {
+    "font_stacks": {
+      "universal_fallback": {
+        "display_serif": "Georgia",
+        "body_sans": "Arial",
+        "mono": "Consolas"
+      },
+      "brand_primary": {
+        "display_serif": "Bower",
+        "body_sans": "McKinsey Sans",
+        "mono": "Consolas"
+      }
+    },
+    "hierarchy": {
+      "cover_title": {
+        "role_family": "display_serif",
+        "size_pt": 40.0,
+        "size_pt_gslides": 30.0,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.15,
+        "color_ref": "text.on_dark",
+        "max_lines": 3,
+        "max_chars_per_line": 42,
+        "align": "left"
+      },
+      "cover_subtitle": {
+        "role_family": "body_sans",
+        "size_pt": 16.0,
+        "size_pt_gslides": 12.0,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.25,
+        "color_ref": "text.on_dark_muted",
+        "max_lines": 2,
+        "max_chars_per_line": 72,
+        "align": "left"
+      },
+      "eyebrow_kicker": {
+        "role_family": "body_sans",
+        "size_pt": 8.5,
+        "size_pt_gslides": 6.38,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.15,
+        "color_ref": "text.accent",
+        "uppercase": true,
+        "letter_spacing_pt": 0.6,
+        "max_lines": 1,
+        "max_chars_per_line": 60,
+        "align": "left"
+      },
+      "action_title": {
+        "role_family": "display_serif",
+        "size_pt": 22.0,
+        "size_pt_gslides": 16.5,
+        "min_autofit_pt": 16.0,
+        "observed_median_pt": 24.5,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.18,
+        "color_ref": "text.primary",
+        "max_lines": 2,
+        "max_chars_per_line": 82,
+        "align": "left"
+      },
+      "subtitle_lead": {
+        "role_family": "body_sans",
+        "size_pt": 12.0,
+        "size_pt_gslides": 9.0,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.22,
+        "color_ref": "text.secondary",
+        "max_lines": 2,
+        "max_chars_per_line": 105,
+        "align": "left"
+      },
+      "section_header": {
+        "role_family": "body_sans",
+        "size_pt": 14.0,
+        "size_pt_gslides": 10.5,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.2,
+        "color_ref": "text.primary",
+        "max_lines": 2,
+        "max_chars_per_line": 48,
+        "align": "left"
+      },
+      "body_primary": {
+        "role_family": "body_sans",
+        "size_pt": 11.0,
+        "size_pt_gslides": 8.25,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.22,
+        "color_ref": "text.body",
+        "space_after_pt": 4.0,
+        "max_chars_per_line": 76,
+        "align": "left"
+      },
+      "body_secondary": {
+        "role_family": "body_sans",
+        "size_pt": 9.5,
+        "size_pt_gslides": 7.12,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.2,
+        "color_ref": "text.secondary",
+        "space_after_pt": 3.0,
+        "max_chars_per_line": 86,
+        "align": "left"
+      },
+      "kpi_hero_number": {
+        "role_family": "display_serif",
+        "size_pt": 38.0,
+        "size_pt_gslides": 28.5,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.08,
+        "color_ref": "text.accent",
+        "max_lines": 1,
+        "max_chars_per_line": 12,
+        "align": "left"
+      },
+      "kpi_label": {
+        "role_family": "body_sans",
+        "size_pt": 11.0,
+        "size_pt_gslides": 8.25,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.2,
+        "color_ref": "text.primary",
+        "max_lines": 2,
+        "max_chars_per_line": 36,
+        "align": "left"
+      },
+      "chart_title": {
+        "role_family": "body_sans",
+        "size_pt": 12.5,
+        "size_pt_gslides": 9.38,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.18,
+        "color_ref": "text.primary",
+        "max_lines": 2,
+        "max_chars_per_line": 72,
+        "align": "left"
+      },
+      "chart_subtitle_unit": {
+        "role_family": "body_sans",
+        "size_pt": 9.5,
+        "size_pt_gslides": 7.12,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.18,
+        "color_ref": "text.muted",
+        "max_lines": 1,
+        "max_chars_per_line": 84,
+        "align": "left"
+      },
+      "chart_axis_label": {
+        "role_family": "body_sans",
+        "size_pt": 9.0,
+        "size_pt_gslides": 6.75,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.12,
+        "color_ref": "text.secondary",
+        "align": "center"
+      },
+      "chart_data_label": {
+        "role_family": "body_sans",
+        "size_pt": 9.5,
+        "size_pt_gslides": 7.12,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.08,
+        "color_ref": "text.primary",
+        "align": "center"
+      },
+      "table_header": {
+        "role_family": "body_sans",
+        "size_pt": 10.0,
+        "size_pt_gslides": 7.5,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.18,
+        "color_ref": "text.on_dark",
+        "align": "left"
+      },
+      "table_cell": {
+        "role_family": "body_sans",
+        "size_pt": 9.5,
+        "size_pt_gslides": 7.12,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.2,
+        "color_ref": "text.body",
+        "align": "left"
+      },
+      "diagram_node_title": {
+        "role_family": "body_sans",
+        "size_pt": 10.5,
+        "size_pt_gslides": 7.88,
+        "weight": "bold",
+        "italic": false,
+        "line_height": 1.18,
+        "color_ref": "text.primary",
+        "max_lines": 2,
+        "align": "left"
+      },
+      "diagram_node_body": {
+        "role_family": "body_sans",
+        "size_pt": 9.0,
+        "size_pt_gslides": 6.75,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.2,
+        "color_ref": "text.secondary",
+        "max_lines": 4,
+        "align": "left"
+      },
+      "footnote_source": {
+        "role_family": "body_sans",
+        "size_pt": 8.0,
+        "size_pt_gslides": 6.0,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.15,
+        "color_ref": "text.footnote",
+        "max_lines": 2,
+        "max_chars_per_line": 140,
+        "align": "left"
+      },
+      "slide_number": {
+        "role_family": "body_sans",
+        "size_pt": 9.0,
+        "size_pt_gslides": 6.75,
+        "weight": "regular",
+        "italic": false,
+        "line_height": 1.0,
+        "color_ref": "text.slide_number",
+        "max_lines": 1,
+        "align": "right"
+      }
+    },
+    "extracted_fonts": [
+      {
+        "font_name": "ArialMT",
+        "family": "Arial",
+        "char_count": 754779,
+        "page_count": 1222,
+        "median_size_pt": 14.0
+      },
+      {
+        "font_name": "Arial-BoldMT",
+        "family": "Arial",
+        "char_count": 181143,
+        "page_count": 1057,
+        "median_size_pt": 14.0
+      },
+      {
+        "font_name": "Helvetica",
+        "family": "Helvetica",
+        "char_count": 139987,
+        "page_count": 313,
+        "median_size_pt": 8.2
+      },
+      {
+        "font_name": "McKinseySans-Light",
+        "family": "McKinseySans",
+        "char_count": 103351,
+        "page_count": 70,
+        "median_size_pt": 9.5
+      },
+      {
+        "font_name": "ChronicleTextG1-Roman",
+        "family": "ChronicleTextG1",
+        "char_count": 87956,
+        "page_count": 23,
+        "median_size_pt": 6.3
+      },
+      {
+        "font_name": "Arial",
+        "family": "Arial",
+        "char_count": 60284,
+        "page_count": 173,
+        "median_size_pt": 10.2
+      },
+      {
+        "font_name": "Helvetica-Bold",
+        "family": "Helvetica",
+        "char_count": 52818,
+        "page_count": 263,
+        "median_size_pt": 14.3
+      },
+      {
+        "font_name": "Georgia-Bold",
+        "family": "Georgia",
+        "char_count": 52147,
+        "page_count": 741,
+        "median_size_pt": 25.0
+      },
+      {
+        "font_name": "CIDFont+F1",
+        "family": "CIDFont+F1",
+        "char_count": 30185,
+        "page_count": 51,
+        "median_size_pt": 8.4
+      },
+      {
+        "font_name": "HelveticaNeueLTStd-Lt",
+        "family": "HelveticaNeueLTStd",
+        "char_count": 24373,
+        "page_count": 23,
+        "median_size_pt": 8.2
+      },
+      {
+        "font_name": "Calibri",
+        "family": "Calibri",
+        "char_count": 15610,
+        "page_count": 34,
+        "median_size_pt": 13.1
+      },
+      {
+        "font_name": "McKinseySans-Medium",
+        "family": "McKinseySans",
+        "char_count": 12911,
+        "page_count": 67,
+        "median_size_pt": 9.5
+      },
+      {
+        "font_name": "Arial,Bold",
+        "family": "Arial",
+        "char_count": 11536,
+        "page_count": 108,
+        "median_size_pt": 16.3
+      },
+      {
+        "font_name": "Arial-ItalicMT",
+        "family": "Arial",
+        "char_count": 10684,
+        "page_count": 87,
+        "median_size_pt": 14.0
+      },
+      {
+        "font_name": "CIDFont+F4",
+        "family": "CIDFont+F4",
+        "char_count": 9548,
+        "page_count": 28,
+        "median_size_pt": 10.2
+      },
+      {
+        "font_name": "Bower-Bold",
+        "family": "Bower",
+        "char_count": 8961,
+        "page_count": 68,
+        "median_size_pt": 25.4
+      },
+      {
+        "font_name": "Graphik-Regular",
+        "family": "Graphik",
+        "char_count": 6658,
+        "page_count": 12,
+        "median_size_pt": 4.8
+      },
+      {
+        "font_name": "McKinseySans-Regular",
+        "family": "McKinseySans",
+        "char_count": 5999,
+        "page_count": 42,
+        "median_size_pt": 8.6
+      },
+      {
+        "font_name": "Calibri-Bold",
+        "family": "Calibri",
+        "char_count": 5791,
+        "page_count": 31,
+        "median_size_pt": 13.8
+      },
+      {
+        "font_name": "HelveticaNeueLTStd-Md",
+        "family": "HelveticaNeueLTStd",
+        "char_count": 4734,
+        "page_count": 24,
+        "median_size_pt": 6.3
+      },
+      {
+        "font_name": "CIDFont+F5",
+        "family": "CIDFont+F5",
+        "char_count": 4075,
+        "page_count": 29,
+        "median_size_pt": 11.6
+      },
+      {
+        "font_name": "Times-Roman",
+        "family": "Times",
+        "char_count": 3360,
+        "page_count": 24,
+        "median_size_pt": 8.2
+      },
+      {
+        "font_name": "CIDFont+F7",
+        "family": "CIDFont+F7",
+        "char_count": 3277,
+        "page_count": 24,
+        "median_size_pt": 6.75
+      },
+      {
+        "font_name": "Helvetica-Oblique",
+        "family": "Helvetica",
+        "char_count": 3091,
+        "page_count": 41,
+        "median_size_pt": 10.0
+      },
+      {
+        "font_name": "ChronicleTextG1-Bold",
+        "family": "ChronicleTextG1",
+        "char_count": 3070,
+        "page_count": 14,
+        "median_size_pt": 7.1
+      }
+    ]
+  },
+  "grid_and_margins": {
+    "columns": 12,
+    "margin_left": {
+      "ratio": 0.045,
+      "in": 0.6,
+      "pt": 43.2,
+      "pt_gslides": 32.4
+    },
+    "margin_right": {
+      "ratio": 0.045,
+      "in": 0.6,
+      "pt": 43.2,
+      "pt_gslides": 32.4
+    },
+    "margin_top": {
+      "ratio": 0.04,
+      "in": 0.3,
+      "pt": 21.6,
+      "pt_gslides": 16.2
+    },
+    "margin_bottom": {
+      "ratio": 0.032,
+      "in": 0.24,
+      "pt": 17.28,
+      "pt_gslides": 12.96
+    },
+    "header_zone": {
+      "y_start_ratio": 0.04,
+      "y_end_ratio": 0.1724,
+      "y_start_in": 0.3,
+      "y_end_in": 1.293,
+      "height_in": 0.993,
+      "y_start_pt": 21.6,
+      "y_end_pt": 93.1,
+      "divider_y_ratio": 0.1724,
+      "divider_y_in": 1.293
+    },
+    "content_zone": {
+      "y_start_ratio": 0.195,
+      "y_end_ratio": 0.9,
+      "y_start_in": 1.4625,
+      "y_end_in": 6.75,
+      "height_in": 5.2875,
+      "y_start_pt": 105.3,
+      "y_end_pt": 486.0
+    },
+    "footer_zone": {
+      "y_start_ratio": 0.917,
+      "y_end_ratio": 0.968,
+      "y_start_in": 6.8775,
+      "y_end_in": 7.26,
+      "height_in": 0.3825,
+      "y_start_pt": 495.18,
+      "y_end_pt": 522.72,
+      "divider_y_ratio": 0.9411,
+      "divider_y_in": 7.058
+    },
+    "column_gutter": {
+      "ratio": 0.015,
+      "in": 0.2,
+      "pt": 14.4,
+      "pt_gslides": 10.8
+    },
+    "row_gutter": {
+      "ratio": 0.024,
+      "in": 0.18,
+      "pt": 12.96,
+      "pt_gslides": 9.72
+    },
+    "column_presets": {
+      "1_col": {
+        "col_spans": [
+          12
+        ],
+        "columns": [
+          {
+            "x_in": 0.6,
+            "width_in": 12.1333,
+            "x_ratio": 0.045,
+            "width_ratio": 0.91,
+            "x_pt": 43.2,
+            "width_pt": 873.6,
+            "x_pt_gslides": 32.4,
+            "width_pt_gslides": 655.2,
+            "span_cols": 12
+          }
+        ]
+      },
+      "2_col_equal": {
+        "col_spans": [
+          6,
+          6
+        ],
+        "columns": [
+          {
+            "x_in": 0.6,
+            "width_in": 5.9666,
+            "x_ratio": 0.045,
+            "width_ratio": 0.4475,
+            "x_pt": 43.2,
+            "width_pt": 429.6,
+            "x_pt_gslides": 32.4,
+            "width_pt_gslides": 322.2,
+            "span_cols": 6
+          },
+          {
+            "x_in": 6.7666,
+            "width_in": 5.9666,
+            "x_ratio": 0.5075,
+            "width_ratio": 0.4475,
+            "x_pt": 487.2,
+            "width_pt": 429.6,
+            "x_pt_gslides": 365.4,
+            "width_pt_gslides": 322.2,
+            "span_cols": 6
+          }
+        ]
+      },
+      "2_col_35_65": {
+        "col_spans": [
+          4,
+          8
+        ],
+        "columns": [
+          {
+            "x_in": 0.6,
+            "width_in": 3.9111,
+            "x_ratio": 0.045,
+            "width_ratio": 0.2933,
+            "x_pt": 43.2,
+            "width_pt": 281.6,
+            "x_pt_gslides": 32.4,
+            "width_pt_gslides": 211.2,
+            "span_cols": 4
+          },
+          {
+            "x_in": 4.7111,
+            "width_in": 8.0222,
+            "x_ratio": 0.3533,
+            "width_ratio": 0.6017,
+            "x_pt": 339.2,
+            "width_pt": 577.6,
+            "x_pt_gslides": 254.4,
+            "width_pt_gslides": 433.2,
+            "span_cols": 8
+          }
+        ]
+      },
+      "2_col_65_35": {
+        "col_spans": [
+          8,
+          4
+        ],
+        "columns": [
+          {
+            "x_in": 0.6,
+            "width_in": 8.0222,
+            "x_ratio": 0.045,
+            "width_ratio": 0.6017,
+            "x_pt": 43.2,
+            "width_pt": 577.6,
+            "x_pt_gslides": 32.4,
+            "width_pt_gslides": 433.2,
+            "span_cols": 8
+          },
+          {
+            "x_in": 8.8222,
+            "width_in": 3.9111,
+            "x_ratio": 0.6617,
+            "width_ratio": 0.2933,
+            "x_pt": 635.2,
+            "width_pt": 281.6,
+            "x_pt_gslides": 476.4,
+            "width_pt_gslides": 211.2,
+            "span_cols": 4
+          }
+        ]
+      },
+      "3_col": {
+        "col_spans": [
+          4,
+          4,
+          4
+        ],
+        "columns": [
+          {
+            "x_in": 0.6,
+            "width_in": 3.9111,
+            "x_ratio": 0.045,
+            "width_ratio": 0.2933,
+            "x_pt": 43.2,
+            "width_pt": 281.6,
+            "x_pt_gslides": 32.4,
+            "width_pt_gslides": 211.2,
+            "span_cols": 4
+          },
+          {
+            "x_in": 4.7111,
+            "width_in": 3.9111,
+            "x_ratio": 0.3533,
+            "width_ratio": 0.2933,
+            "x_pt": 339.2,
+            "width_pt": 281.6,
+            "x_pt_gslides": 254.4,
+            "width_pt_gslides": 211.2,
+            "span_cols": 4
+          },
+          {
+            "x_in": 8.8222,
+            "width_in": 3.9111,
+            "x_ratio": 0.6617,
+            "width_ratio": 0.2933,
+            "x_pt": 635.2,
+            "width_pt": 281.6,
+            "x_pt_gslides": 476.4,
+            "width_pt_gslides": 211.2,
+            "span_cols": 4
+          }
+        ]
+      },
+      "4_col": {
+        "col_spans": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "columns": [
+          {
+            "x_in": 0.6,
+            "width_in": 2.8833,
+            "x_ratio": 0.045,
+            "width_ratio": 0.2162,
+            "x_pt": 43.2,
+            "width_pt": 207.6,
+            "x_pt_gslides": 32.4,
+            "width_pt_gslides": 155.7,
+            "span_cols": 3
+          },
+          {
+            "x_in": 3.6833,
+            "width_in": 2.8833,
+            "x_ratio": 0.2763,
+            "width_ratio": 0.2162,
+            "x_pt": 265.2,
+            "width_pt": 207.6,
+            "x_pt_gslides": 198.9,
+            "width_pt_gslides": 155.7,
+            "span_cols": 3
+          },
+          {
+            "x_in": 6.7667,
+            "width_in": 2.8833,
+            "x_ratio": 0.5075,
+            "width_ratio": 0.2162,
+            "x_pt": 487.2,
+            "width_pt": 207.6,
+            "x_pt_gslides": 365.4,
+            "width_pt_gslides": 155.7,
+            "span_cols": 3
+          },
+          {
+            "x_in": 9.85,
+            "width_in": 2.8833,
+            "x_ratio": 0.7387,
+            "width_ratio": 0.2162,
+            "x_pt": 709.2,
+            "width_pt": 207.6,
+            "x_pt_gslides": 531.9,
+            "width_pt_gslides": 155.7,
+            "span_cols": 3
+          }
+        ]
+      }
+    },
+    "observed_x_clusters_ratio": [
+      {
+        "x_ratio": 0.045,
+        "x_in": 0.6,
+        "count": 4703
+      },
+      {
+        "x_ratio": 0.05,
+        "x_in": 0.6667,
+        "count": 1521
+      },
+      {
+        "x_ratio": 0.035,
+        "x_in": 0.4667,
+        "count": 831
+      },
+      {
+        "x_ratio": 0.055,
+        "x_in": 0.7333,
+        "count": 790
+      },
+      {
+        "x_ratio": 0.015,
+        "x_in": 0.2,
+        "count": 709
+      },
+      {
+        "x_ratio": 0.02,
+        "x_in": 0.2667,
+        "count": 707
+      },
+      {
+        "x_ratio": 0.75,
+        "x_in": 10.0,
+        "count": 687
+      },
+      {
+        "x_ratio": 0.06,
+        "x_in": 0.8,
+        "count": 657
+      },
+      {
+        "x_ratio": 0.04,
+        "x_in": 0.5333,
+        "count": 597
+      },
+      {
+        "x_ratio": 0.065,
+        "x_in": 0.8667,
+        "count": 572
+      },
+      {
+        "x_ratio": 0.12,
+        "x_in": 1.6,
+        "count": 536
+      },
+      {
+        "x_ratio": 0.07,
+        "x_in": 0.9333,
+        "count": 493
+      },
+      {
+        "x_ratio": 0.125,
+        "x_in": 1.6667,
+        "count": 476
+      },
+      {
+        "x_ratio": 0.35,
+        "x_in": 4.6667,
+        "count": 446
+      },
+      {
+        "x_ratio": 0.025,
+        "x_in": 0.3333,
+        "count": 434
+      },
+      {
+        "x_ratio": 0.16,
+        "x_in": 2.1333,
+        "count": 420
+      }
+    ]
+  },
+  "strokes_and_rules": {
+    "header_divider": {
+      "width_pt": 0.75,
+      "color": "#051C2C",
+      "style": "solid"
+    },
+    "footer_divider": {
+      "width_pt": 0.5,
+      "color": "#D0D7DE",
+      "style": "solid"
+    },
+    "axis_line": {
+      "width_pt": 0.75,
+      "color": "#64748B",
+      "style": "solid"
+    },
+    "gridline": {
+      "width_pt": 0.5,
+      "color": "#E2E8F0",
+      "style": "solid"
+    },
+    "table_header_border": {
+      "width_pt": 1.5,
+      "color": "#051C2C",
+      "style": "solid"
+    },
+    "table_row_border": {
+      "width_pt": 0.5,
+      "color": "#D0D7DE",
+      "style": "solid"
+    },
+    "callout_border": {
+      "width_pt": 1.0,
+      "color": "#2251FF",
+      "style": "solid"
+    },
+    "connector_line": {
+      "width_pt": 1.0,
+      "color": "#64748B",
+      "style": "solid"
+    },
+    "waterfall_connector": {
+      "width_pt": 0.75,
+      "color": "#8A99A8",
+      "style": "dashed"
+    },
+    "accent_bar_thickness_pt": 3.0,
+    "drop_shadow_allowed": false,
+    "decorative_gradient_allowed": false,
+    "extracted_linewidths_pt": [
+      {
+        "width_pt": 0.75,
+        "count": 14808
+      },
+      {
+        "width_pt": 0.73,
+        "count": 13770
+      },
+      {
+        "width_pt": 0.48,
+        "count": 8216
+      },
+      {
+        "width_pt": 0.5,
+        "count": 7589
+      },
+      {
+        "width_pt": 0.77,
+        "count": 6984
+      },
+      {
+        "width_pt": 0.24,
+        "count": 5653
+      },
+      {
+        "width_pt": 0.11,
+        "count": 4734
+      },
+      {
+        "width_pt": 0.23,
+        "count": 4598
+      },
+      {
+        "width_pt": 0.72,
+        "count": 3976
+      },
+      {
+        "width_pt": 0.76,
+        "count": 3046
+      },
+      {
+        "width_pt": 0.6,
+        "count": 2975
+      },
+      {
+        "width_pt": 0.68,
+        "count": 2689
+      }
+    ]
+  },
+  "chart_rules": {
+    "show_chart_border": false,
+    "show_vertical_gridlines": false,
+    "show_horizontal_gridlines": false,
+    "show_value_axis_when_direct_labeled": false,
+    "direct_data_labels": true,
+    "legend_position": "top_left",
+    "gap_width_pct": 85,
+    "overlap_pct": -15,
+    "line_stroke_pt": 2.25,
+    "marker_size_pt": 6.0,
+    "cagr_arrow": {
+      "stroke_pt": 1.25,
+      "color": "#051C2C",
+      "badge_fill": "#FFFFFF",
+      "badge_border": "#051C2C",
+      "badge_text_color": "#051C2C",
+      "badge_font_pt": 9.5,
+      "badge_height_in": 0.3
+    },
+    "waterfall": {
+      "bar_gap_ratio": 0.32,
+      "connector_style": "dashed",
+      "connector_width_pt": 0.75,
+      "connector_color": "#8A99A8",
+      "zero_axis_width_pt": 0.75,
+      "signed_labels": true
+    },
+    "marimekko": {
+      "column_gap_pt": 1.5,
+      "min_segment_label_height_pt": 14.0,
+      "border_width_pt": 0.75,
+      "border_color": "#FFFFFF",
+      "show_top_totals": true
+    },
+    "scatter_quadrant": {
+      "median_line_style": "dashed",
+      "median_line_width_pt": 0.75,
+      "median_line_color": "#94A3B8",
+      "min_bubble_pt": 10.0,
+      "max_bubble_pt": 36.0
+    },
+    "supported_types": [
+      "clustered_column",
+      "stacked_column",
+      "100_stacked_column",
+      "horizontal_bar",
+      "line",
+      "donut",
+      "waterfall",
+      "marimekko",
+      "scatter_quadrant"
+    ]
+  },
+  "diagram_rules": {
+    "process_chevrons": {
+      "max_steps": 6,
+      "chevron_tip_ratio": 0.14,
+      "step_gap_in": 0.08,
+      "header_height_in": 0.72,
+      "enabler_bar_height_in": 0.55
+    },
+    "issue_tree": {
+      "max_depth": 4,
+      "connector_style": "elbow",
+      "connector_width_pt": 1.0,
+      "connector_color": "#64748B",
+      "column_gap_in": 0.35,
+      "row_gap_in": 0.14,
+      "node_border_width_pt": 0.75
+    },
+    "matrix_2x2": {
+      "axis_stroke_pt": 1.25,
+      "axis_color": "#051C2C",
+      "quadrant_gap_in": 0.14,
+      "quadrant_padding_in": 0.16
+    },
+    "layered_stack": {
+      "layer_gap_in": 0.12,
+      "layer_padding_in": 0.12,
+      "capability_gap_in": 0.1,
+      "governance_rail_width_in": 1.35
+    },
+    "transformation_shift": {
+      "left_col_ratio": 0.44,
+      "arrow_col_ratio": 0.1,
+      "right_col_ratio": 0.46,
+      "row_gap_in": 0.14,
+      "arrow_color": "#2251FF"
+    },
+    "gantt_roadmap": {
+      "label_col_ratio": 0.24,
+      "header_height_in": 0.42,
+      "row_height_in": 0.52,
+      "bar_height_ratio": 0.56,
+      "milestone_size_in": 0.18,
+      "gridline_color": "#E2E8F0"
+    }
+  },
+  "table_rules": {
+    "vertical_borders": false,
+    "horizontal_row_borders": true,
+    "header_style": "dark_navy_fill",
+    "header_fill": "#051C2C",
+    "header_text_color": "#FFFFFF",
+    "header_bottom_rule_pt": 1.5,
+    "row_border_pt": 0.5,
+    "row_border_color": "#D0D7DE",
+    "zebra_striping": true,
+    "zebra_fill": "#F8FAFC",
+    "cell_padding_x_in": 0.08,
+    "cell_padding_y_in": 0.05,
+    "numeric_alignment": "right",
+    "text_alignment": "left",
+    "harvey_balls": {
+      "diameter_in": 0.22,
+      "stroke_pt": 1.0,
+      "fill_color": "#051C2C",
+      "empty_color": "#FFFFFF",
+      "stroke_color": "#051C2C",
+      "supported_values": [
+        0,
+        25,
+        50,
+        75,
+        100
+      ]
+    }
+  },
+  "archetypes": {
+    "cover_dark": {
+      "description": "Deep navy executive cover with electric-blue vertical accent rule, serif display title, subtitle, and client/date footer.",
+      "canvas_mode": "dark",
+      "show_header_rule": false,
+      "show_footer": false,
+      "default_grid": "1_col"
+    },
+    "cover_light": {
+      "description": "White executive cover with navy/blue left accent rule, dark navy serif display title, and clean metadata bar.",
+      "canvas_mode": "light",
+      "show_header_rule": false,
+      "show_footer": false,
+      "default_grid": "1_col"
+    },
+    "section_divider": {
+      "description": "Navy/white split chapter divider featuring bold section numeral and highlighted deck agenda.",
+      "canvas_mode": "split",
+      "show_header_rule": false,
+      "show_footer": false,
+      "default_grid": "2_col_35_65"
+    },
+    "executive_summary": {
+      "description": "Governing-thought synthesis banner over 3 to 4 numbered argument rows with quantified proof points.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "multi_column": {
+      "description": "Flexible 2 to 5 column grid (equal or asymmetric 4+8 / 8+4) combining headers, bullets, callouts, charts, or tables.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "3_col"
+    },
+    "kpi_metric_callouts": {
+      "description": "Hero KPI strip (36-44 pt figures with delta pills and captions) paired with an optional lower takeaway or chart band.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "4_col"
+    },
+    "chart_exhibit": {
+      "description": "Primary analytical exhibit with Exhibit number, chart title, gray unit subtitle, chart canvas, and optional right/bottom insight panel.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "2_col_65_35"
+    },
+    "diagram_process_chevrons": {
+      "description": "Sequential interlocking chevron pentagons over aligned phase activity columns and spanning bottom enabler bars.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_issue_tree": {
+      "description": "Left-to-right MECE issue or driver tree (2-4 depth levels) with auto-laid-out boxes, elbow connectors, and leaf metric badges.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_matrix_2x2": {
+      "description": "Arrowed X/Y strategic matrix with four structured quadrant containers and positioned item pills.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "2_col_equal"
+    },
+    "diagram_layered_stack": {
+      "description": "Horizontal operating-model or architecture bands with nested capability cards and optional vertical governance rails.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_transformation_shift": {
+      "description": "From -> To rows pairing muted current-state cards, directional chevron arrows, and highlighted target-state cards.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "2_col_equal"
+    },
+    "diagram_gantt_roadmap": {
+      "description": "Workstream implementation roadmap with timeline header, horizontal phase bars, milestone diamonds, and status column.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "comparison_table": {
+      "description": "Consulting comparison matrix with horizontal-only borders, right-aligned metrics, focal column highlight, and geometric Harvey Balls.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_porters_five_forces": {
+      "description": "Cruciform 5-box industry structure diagram with inward arrows, threat rating pills, and bottom synthesis bar.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_matrix_3x3": {
+      "description": "9-box GE-McKinsey portfolio matrix or likelihood-by-impact risk heatmap with optional right-hand mitigation sidebar.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "2_col_65_35"
+    },
+    "diagram_tam_sam_som": {
+      "description": "Bottom-tangent concentric market-sizing circles on left linked via leader lines to TAM/SAM/SOM bottom-up valuation cards.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "2_col_40_60"
+    },
+    "diagram_funnel": {
+      "description": "Tapering conversion or screening funnel with left stage-to-stage conversion pills and right driver/bottleneck cards.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_swot_tows": {
+      "description": "Internal/External x Helpful/Harmful 2x2 SWOT grid paired with an actionable bottom TOWS strategy strip.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_business_model_canvas": {
+      "description": "Canonical 9-block Osterwalder Business Model Canvas with highlighted Value Propositions and Cost/Revenue base.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_fishbone": {
+      "description": "Ishikawa root-cause diagram with horizontal central spine into Problem/Effect head box and upper/lower cause branches.",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    },
+    "diagram_hub_and_spoke": {
+      "description": "Central core node connected radially via border-clipped spokes to 4-8 satellite cards (McKinsey 7S, Stakeholder Map).",
+      "canvas_mode": "light",
+      "show_header_rule": true,
+      "show_footer": true,
+      "default_grid": "1_col"
+    }
+  },
+  "color_presets": {
+    "mckinsey_classic": {
+      "label": "McKinsey Classic",
+      "description": "Deep navy anchor with electric blue focal highlight and cyan secondary accent.",
+      "dark_anchor": "#051C2C",
+      "focal_accent": "#2251FF",
+      "secondary_accent": "#00A9F4",
+      "positive": "#0F766E",
+      "negative": "#C0392B",
+      "warning": "#B45309",
+      "surface_tint": "#E9EEFF",
+      "table_highlight": "#DEE5FF",
+      "on_dark_accent": "#73D0F9",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#051C2C",
+        "#0F2F76",
+        "#1941C0",
+        "#2251FF",
+        "#00A9F4",
+        "#73D0F9"
+      ]
+    },
+    "bold_vibrant": {
+      "label": "Bold & Vibrant",
+      "description": "Electric blue, bright orange, and lemon yellow energy for pitches and startups (My Presentation Designer).",
+      "dark_anchor": "#0A2540",
+      "focal_accent": "#007BFF",
+      "secondary_accent": "#FF6F00",
+      "positive": "#0F766E",
+      "negative": "#DC2626",
+      "warning": "#D97706",
+      "surface_tint": "#E6F2FF",
+      "table_highlight": "#D9EBFF",
+      "on_dark_accent": "#FFB073",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#0A2540",
+        "#064383",
+        "#0361C6",
+        "#007BFF",
+        "#FF6F00",
+        "#FFB073"
+      ]
+    },
+    "minimalist_monochrome": {
+      "label": "Minimalist Monochrome",
+      "description": "Charcoal black and steel grey restraint for corporate and data-heavy decks (My Presentation Designer).",
+      "dark_anchor": "#222222",
+      "focal_accent": "#555555",
+      "secondary_accent": "#888888",
+      "positive": "#0F766E",
+      "negative": "#B91C1C",
+      "warning": "#B45309",
+      "surface_tint": "#EEEEEE",
+      "table_highlight": "#E6E6E6",
+      "on_dark_accent": "#BEBEBE",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#222222",
+        "#343434",
+        "#464646",
+        "#555555",
+        "#888888",
+        "#BEBEBE"
+      ]
+    },
+    "blue_white_pop_red": {
+      "label": "Blue & White with Pop of Red",
+      "description": "Authoritative navy with sky blue and bright red focal callouts (My Presentation Designer).",
+      "dark_anchor": "#002B5B",
+      "focal_accent": "#E63946",
+      "secondary_accent": "#3FA9F5",
+      "positive": "#0F766E",
+      "negative": "#E63946",
+      "warning": "#D97706",
+      "surface_tint": "#FCEBEC",
+      "table_highlight": "#FBE1E3",
+      "on_dark_accent": "#3FA9F5",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#002B5B",
+        "#503054",
+        "#A1354C",
+        "#E63946",
+        "#3FA9F5",
+        "#3FA9F5"
+      ]
+    },
+    "soft_pastels": {
+      "label": "Soft Pastels",
+      "description": "Approachable mint, coral, and lavender tones anchored by dark charcoal text (My Presentation Designer).",
+      "dark_anchor": "#2D3A3A",
+      "focal_accent": "#5E9E89",
+      "secondary_accent": "#C285A8",
+      "positive": "#2F855A",
+      "negative": "#C53030",
+      "warning": "#C05621",
+      "surface_tint": "#EFF5F3",
+      "table_highlight": "#E7F0ED",
+      "on_dark_accent": "#DDBCCF",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#2D3A3A",
+        "#3E5D56",
+        "#4F8071",
+        "#5E9E89",
+        "#C285A8",
+        "#DDBCCF"
+      ]
+    },
+    "earth_tones": {
+      "label": "Earth Tones",
+      "description": "Deep forest green, olive, and warm brown for sustainability and organic themes (My Presentation Designer).",
+      "dark_anchor": "#2E4600",
+      "focal_accent": "#486B00",
+      "secondary_accent": "#7D4427",
+      "positive": "#486B00",
+      "negative": "#B91C1C",
+      "warning": "#7D4427",
+      "surface_tint": "#EDF0E6",
+      "table_highlight": "#E4E9D9",
+      "on_dark_accent": "#B89888",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#2E4600",
+        "#375300",
+        "#406000",
+        "#486B00",
+        "#7D4427",
+        "#B89888"
+      ]
+    },
+    "black_yellow_impact": {
+      "label": "High-Contrast Black & Yellow",
+      "description": "Jet black anchor with high-visibility gold/yellow accent for urgent impact (My Presentation Designer).",
+      "dark_anchor": "#000000",
+      "focal_accent": "#B89500",
+      "secondary_accent": "#FFD60A",
+      "positive": "#0F766E",
+      "negative": "#DC2626",
+      "warning": "#D97706",
+      "surface_tint": "#F8F4E6",
+      "table_highlight": "#F4EFD9",
+      "on_dark_accent": "#FFD60A",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#000000",
+        "#403400",
+        "#816800",
+        "#B89500",
+        "#FFD60A",
+        "#FFD60A"
+      ]
+    },
+    "ocean_blues_greens": {
+      "label": "Ocean-Inspired Blues & Greens",
+      "description": "Deep teal and aqua blue clarity for tech, science, and environment decks (My Presentation Designer).",
+      "dark_anchor": "#004D4D",
+      "focal_accent": "#007F7F",
+      "secondary_accent": "#00CED1",
+      "positive": "#007F7F",
+      "negative": "#C0392B",
+      "warning": "#D97706",
+      "surface_tint": "#E6F2F2",
+      "table_highlight": "#D9ECEC",
+      "on_dark_accent": "#00CED1",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#004D4D",
+        "#005E5E",
+        "#007070",
+        "#007F7F",
+        "#00CED1",
+        "#00CED1"
+      ]
+    },
+    "luxury_gold_navy": {
+      "label": "Luxury Gold & Deep Blue",
+      "description": "Royal navy paired with metallic gold for prestigious corporate briefings (My Presentation Designer).",
+      "dark_anchor": "#0A1172",
+      "focal_accent": "#B8860B",
+      "secondary_accent": "#FFD700",
+      "positive": "#0F766E",
+      "negative": "#B91C1C",
+      "warning": "#B8860B",
+      "surface_tint": "#F8F3E7",
+      "table_highlight": "#F4EDDA",
+      "on_dark_accent": "#FFD700",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#0A1172",
+        "#473A4E",
+        "#84632A",
+        "#B8860B",
+        "#FFD700",
+        "#FFD700"
+      ]
+    },
+    "modern_gradient": {
+      "label": "Modern Gradient",
+      "description": "Indigo, electric purple, and hot pink palette for tech-forward product launches (My Presentation Designer).",
+      "dark_anchor": "#4B0082",
+      "focal_accent": "#9400D3",
+      "secondary_accent": "#FF007F",
+      "positive": "#0F766E",
+      "negative": "#E11D48",
+      "warning": "#D97706",
+      "surface_tint": "#F4E6FB",
+      "table_highlight": "#EFD9F8",
+      "on_dark_accent": "#FF73B9",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#4B0082",
+        "#65009E",
+        "#7E00BB",
+        "#9400D3",
+        "#FF007F",
+        "#FF73B9"
+      ]
+    },
+    "neutral_bold_accent": {
+      "label": "Neutral with Bold Accent",
+      "description": "Balanced charcoal grey and light neutral surface with a vibrant orange focal pop (My Presentation Designer).",
+      "dark_anchor": "#333333",
+      "focal_accent": "#FF5733",
+      "secondary_accent": "#666666",
+      "positive": "#0F766E",
+      "negative": "#DC2626",
+      "warning": "#D97706",
+      "surface_tint": "#FFEEEB",
+      "table_highlight": "#FFE6E0",
+      "on_dark_accent": "#ABABAB",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#333333",
+        "#7A4033",
+        "#C24C33",
+        "#FF5733",
+        "#666666",
+        "#ABABAB"
+      ]
+    },
+    "ocean_blue_serenity": {
+      "label": "Ocean Blue Serenity",
+      "description": "Deep midnight navy to sky-cyan monochromatic consulting scale (Coolors Popular PowerPoint).",
+      "dark_anchor": "#03045E",
+      "focal_accent": "#0077B6",
+      "secondary_accent": "#00B4D8",
+      "positive": "#0F766E",
+      "negative": "#C0392B",
+      "warning": "#D97706",
+      "surface_tint": "#E6F1F8",
+      "table_highlight": "#D9EBF4",
+      "on_dark_accent": "#00B4D8",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#03045E",
+        "#022C7D",
+        "#01549C",
+        "#0077B6",
+        "#00B4D8",
+        "#00B4D8"
+      ]
+    },
+    "watermelon_sorbet": {
+      "label": "Watermelon Sorbet",
+      "description": "Deep petrol anchor with cerulean blue, coral-pink, and emerald accents (Coolors Popular PowerPoint).",
+      "dark_anchor": "#073B4C",
+      "focal_accent": "#118AB2",
+      "secondary_accent": "#EF476F",
+      "positive": "#06D6A0",
+      "negative": "#EF476F",
+      "warning": "#D97706",
+      "surface_tint": "#E7F3F7",
+      "table_highlight": "#DBEDF3",
+      "on_dark_accent": "#F69AB0",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#073B4C",
+        "#0A5770",
+        "#0E7293",
+        "#118AB2",
+        "#EF476F",
+        "#F69AB0"
+      ]
+    },
+    "autumn_harvest": {
+      "label": "Autumn Harvest",
+      "description": "Dark slate anchor with warm terracotta orange and muted olive accents (Coolors Popular PowerPoint).",
+      "dark_anchor": "#202C39",
+      "focal_accent": "#D87236",
+      "secondary_accent": "#F29559",
+      "positive": "#0F766E",
+      "negative": "#C0392B",
+      "warning": "#D97706",
+      "surface_tint": "#FBF1EB",
+      "table_highlight": "#F9EAE1",
+      "on_dark_accent": "#F29559",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#202C39",
+        "#604438",
+        "#A15D37",
+        "#D87236",
+        "#F29559",
+        "#F29559"
+      ]
+    },
+    "mint_chocolate": {
+      "label": "Mint Chocolate",
+      "description": "Organic olive-charcoal anchor with muted teal-sage and warm tan accents (Coolors Popular PowerPoint).",
+      "dark_anchor": "#414535",
+      "focal_accent": "#618985",
+      "secondary_accent": "#C19875",
+      "positive": "#4A7C59",
+      "negative": "#B91C1C",
+      "warning": "#B45309",
+      "surface_tint": "#EFF3F3",
+      "table_highlight": "#E7EDED",
+      "on_dark_accent": "#C19875",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#414535",
+        "#4C5D51",
+        "#57756D",
+        "#618985",
+        "#C19875",
+        "#C19875"
+      ]
+    },
+    "oceanic_blue_symphony": {
+      "label": "Oceanic Blue Symphony",
+      "description": "Deep indigo-navy with vivid cobalt and balanced teal-sage accents (Coolors Popular PowerPoint).",
+      "dark_anchor": "#21295C",
+      "focal_accent": "#1C77C3",
+      "secondary_accent": "#397F7F",
+      "positive": "#397F7F",
+      "negative": "#C0392B",
+      "warning": "#D97706",
+      "surface_tint": "#E8F1F9",
+      "table_highlight": "#DDEBF6",
+      "on_dark_accent": "#92B9B9",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#21295C",
+        "#1F4480",
+        "#1E60A4",
+        "#1C77C3",
+        "#397F7F",
+        "#92B9B9"
+      ]
+    },
+    "monochrome_chic_bliss": {
+      "label": "Monochrome Chic Bliss",
+      "description": "Warm charcoal base with coral-red and warm apricot focal highlights (Coolors Popular PowerPoint).",
+      "dark_anchor": "#251F1B",
+      "focal_accent": "#EB5757",
+      "secondary_accent": "#F28D5A",
+      "positive": "#0F766E",
+      "negative": "#EB5757",
+      "warning": "#D97706",
+      "surface_tint": "#FDEEEE",
+      "table_highlight": "#FCE6E6",
+      "on_dark_accent": "#F28D5A",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#251F1B",
+        "#6A3330",
+        "#B04645",
+        "#EB5757",
+        "#F28D5A",
+        "#F28D5A"
+      ]
+    },
+    "retro_lizard_groove": {
+      "label": "Retro Lizard Groove",
+      "description": "Plum and cerulean blue anchors paired with crisp orange and green accents (Coolors Popular PowerPoint).",
+      "dark_anchor": "#75485E",
+      "focal_accent": "#007EA7",
+      "secondary_accent": "#ED7D31",
+      "positive": "#469D49",
+      "negative": "#C0392B",
+      "warning": "#ED7D31",
+      "surface_tint": "#E6F2F6",
+      "table_highlight": "#D9ECF2",
+      "on_dark_accent": "#F5B88E",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#75485E",
+        "#4C5B78",
+        "#236E91",
+        "#007EA7",
+        "#ED7D31",
+        "#F5B88E"
+      ]
+    },
+    "java_ocean_breeze": {
+      "label": "Java Ocean Breeze",
+      "description": "Deep navy-black anchor with crisp teal focal accent and warm peach-coral secondary (Coolors Popular PowerPoint).",
+      "dark_anchor": "#001B2E",
+      "focal_accent": "#0F8B8D",
+      "secondary_accent": "#E49273",
+      "positive": "#0F8B8D",
+      "negative": "#C0392B",
+      "warning": "#D97706",
+      "surface_tint": "#E7F3F4",
+      "table_highlight": "#DBEEEE",
+      "on_dark_accent": "#E49273",
+      "neutral_muted": "#C5CED8",
+      "neutral_light": "#E2E8F0",
+      "chart_sequential": [
+        "#001B2E",
+        "#05424F",
+        "#0A6970",
+        "#0F8B8D",
+        "#E49273",
+        "#E49273"
+      ]
+    }
+  }
+}

@@ -1,0 +1,1134 @@
+{
+  "meta": {
+    "title": "Industrial Grid Modernization 2026-2032",
+    "subtitle": "Capturing $185B in Electrification, Storage, and Grid-Edge Value",
+    "client": "NorthStar Energy Systems",
+    "author": "Strategy & Operations Practice",
+    "date": "April 2026",
+    "confidentiality": "CONFIDENTIAL",
+    "theme": "modern_16x9",
+    "font_mode": "universal",
+    "default_source": "Source: NorthStar Energy Systems; International Energy Agency; Team analysis"
+  },
+  "slides": [
+    {
+      "id": "s01_cover_dark",
+      "archetype": "cover_dark",
+      "notes": "Opening executive cover introducing the 2026-2032 grid modernization transformation mandate.",
+      "content": {
+        "kicker": "Board Strategy Briefing  |  NorthStar Energy Systems",
+        "title": "Capturing $185B in Industrial Grid Modernization & Grid-Edge Value",
+        "subtitle": "Strategic growth plan, portfolio reallocation, and 18-month execution roadmap across North America and Europe",
+        "metadata": {
+          "client": "NorthStar Energy Systems",
+          "author": "Strategy & Operations Practice",
+          "date": "April 2026",
+          "confidentiality": "CONFIDENTIAL"
+        }
+      }
+    },
+    {
+      "id": "s02_exec_summary",
+      "archetype": "executive_summary",
+      "kicker": "Executive Summary",
+      "action_title": "Refocusing on grid-edge software and storage can lift EBITDA by $225M (+54%) by 2029",
+      "source": "Source: NorthStar financial model; IEA World Energy Outlook 2025; Team analysis",
+      "notes": "Synthesize the four strategic pillars supporting the $225M EBITDA expansion target.",
+      "content": {
+        "governing_label": "Governing Thought",
+        "governing_thought": "Industrial electrification and AI data-center load growth are shifting value from legacy switchgear toward grid-edge orchestration and utility-scale storage; executing a disciplined 4-pillar plan delivers +310 bps margin expansion in 36 months.",
+        "pillars": [
+          {
+            "number": "01",
+            "title": "Shift Capital Toward High-Growth Grid-Edge Pools",
+            "metric": "$185B",
+            "metric_label": "2030 TAM",
+            "bullets": [
+              "Grid automation, DERMS software, and BESS integration are growing at 14.2% CAGR versus 3.4% for legacy hardware.",
+              "North America and Western Europe account for 68% of addressable margin pools through 2030."
+            ]
+          },
+          {
+            "number": "02",
+            "title": "Re-Architect Portfolio Around Software-Led Offerings",
+            "metric": "+$125M",
+            "metric_label": "Recurring EBITDA",
+            "bullets": [
+              "Bundling predictive analytics with substation hardware raises attach rates from 22% to 65% and doubles lifetime margin.",
+              "Exit low-margin commodity cabling SKUs to free $90M in working capital."
+            ]
+          },
+          {
+            "number": "03",
+            "title": "Scale Modular Engineering & Regional Supply Chain",
+            "metric": "-18%",
+            "metric_label": "Unit Cost",
+            "bullets": [
+              "Standardized transformer and inverter modules cut lead times from 52 weeks to 24 weeks.",
+              "Dual-sourcing power electronics removes single-country tariff exposure."
+            ]
+          },
+          {
+            "number": "04",
+            "title": "Execute Sequenced 18-Month Transformation Roadmap",
+            "metric": "2.4 yrs",
+            "metric_label": "Payback",
+            "bullets": [
+              "Wave 1 commercial pricing and procurement quick wins self-fund Wave 2 cloud platform buildout.",
+              "Dedicated Transformation Office tracks 14 weekly milestones directly to the CEO."
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s03_section_divider",
+      "archetype": "section_divider",
+      "notes": "Transition into Section 01 covering market sizing and demand fundamentals.",
+      "content": {
+        "section_number": "01",
+        "section_title": "Market Sizing & Demand Trajectory",
+        "section_subtitle": "Quantifying global grid modernization profit pools, regional mix shifts, and utility capital allocation through 2032.",
+        "agenda": [
+          {"number": "01", "title": "Market Sizing & Demand Trajectory", "active": true},
+          {"number": "02", "title": "EBITDA Bridge & Portfolio Economics", "active": false},
+          {"number": "03", "title": "Target Architecture & Operating Model", "active": false},
+          {"number": "04", "title": "18-Month Roadmap & Competitive Readiness", "active": false}
+        ]
+      }
+    },
+    {
+      "id": "s04_kpi_callouts",
+      "archetype": "kpi_metric_callouts",
+      "kicker": "Transformation Scorecard",
+      "action_title": "Four headline value metrics anchor our 2026-2029 strategic transformation target",
+      "source": "Source: NorthStar 5-year business plan; Benchmark utility capex filings",
+      "content": {
+        "metrics": [
+          {
+            "value": "$185",
+            "unit": "B",
+            "label": "2030 Addressable Market",
+            "delta": "+14.2% CAGR",
+            "delta_positive": true,
+            "description": "Driven by AI data-center interconnection, EV fleet depots, and aging substation replacement.",
+            "highlight": true
+          },
+          {
+            "value": "+$225",
+            "unit": "M",
+            "label": "Incremental Run-Rate EBITDA",
+            "delta": "+54% vs FY25",
+            "delta_positive": true,
+            "description": "Delivered through software attach expansion, modular manufacturing, and pricing discipline."
+          },
+          {
+            "value": "+310",
+            "unit": "bps",
+            "label": "EBITDA Margin Expansion",
+            "delta": "16.4% -> 19.5%",
+            "delta_positive": true,
+            "description": "Shifts business mix from 14% to 32% recurring software and lifecycle services."
+          },
+          {
+            "value": "2.4",
+            "unit": "yrs",
+            "label": "Net Cash Payback Period",
+            "delta": "-9 mos vs base",
+            "delta_positive": true,
+            "description": "Wave 1 pricing and working-capital release generate $78M within the first 12 months."
+          }
+        ],
+        "lower_takeaway": {
+          "title": "Board Decision Required in Q2 2026",
+          "bullets": [
+            "Approve $115M multi-year capital envelope for grid-edge software platform and modular assembly capacity.",
+            "Authorize divestiture process for non-core low-voltage commodity cabling division (target close Q4 2026)."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s05_clustered_column",
+      "archetype": "chart_exhibit",
+      "kicker": "Market Growth",
+      "action_title": "Grid-edge investments outpace legacy utility capex by more than 4x through 2030",
+      "source": "Source: IEA Grid Capex Tracker; FERC Form 1 filings; Team analysis",
+      "content": {
+        "exhibit_number": "Exhibit 1",
+        "chart_title": "Global Utility Capital Expenditure by Segment, 2024-2030E",
+        "unit_subtitle": "USD billions, constant 2025 dollars",
+        "insight_position": "right",
+        "chart": {
+          "type": "clustered_column",
+          "categories": ["2024", "2025", "2026E", "2027E", "2028E", "2029E", "2030E"],
+          "value_prefix": "$",
+          "value_suffix": "B",
+          "decimals": 0,
+          "series": [
+            {"name": "Legacy T&D Hardware", "values": [142, 146, 151, 155, 160, 165, 171], "focal": false},
+            {"name": "Grid-Edge & Storage (Focal)", "values": [83, 96, 111, 128, 146, 165, 185], "focal": true}
+          ],
+          "cagr_bridge": {"from_index": 0, "to_index": 6, "label": "+14.2% CAGR"}
+        },
+        "insights": {
+          "title": "Why Grid-Edge Accelerates",
+          "callout_metric": {"value": "4.2x", "label": "Faster growth vs legacy T&D hardware"},
+          "bullets": [
+            "Hyperscale AI campuses require 45 GW of firm new grid interconnections across North America alone.",
+            "Utility regulators now permit software-as-a-service grid optimization inside rate-base recovery.",
+            "Legacy T&D grows steadily at 3.1% CAGR while facing persistent margin compression."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s06_stacked_column",
+      "archetype": "chart_exhibit",
+      "kicker": "Revenue Composition",
+      "action_title": "Software and storage solutions expand NorthStar revenue from $2.6B to $4.3B by 2029",
+      "source": "Source: NorthStar strategic plan; Customer pipeline telemetry",
+      "content": {
+        "exhibit_number": "Exhibit 2",
+        "chart_title": "NorthStar Target Revenue Build by Business Line, FY25-FY29E",
+        "unit_subtitle": "USD millions, consolidated net revenue",
+        "insight_position": "right",
+        "chart": {
+          "type": "stacked_column",
+          "categories": ["FY25", "FY26E", "FY27E", "FY28E", "FY29E"],
+          "value_prefix": "$",
+          "value_suffix": "M",
+          "decimals": 0,
+          "show_totals": true,
+          "series": [
+            {"name": "Core Substations", "values": [1550, 1610, 1660, 1710, 1750]},
+            {"name": "BESS Integration", "values": [640, 810, 1020, 1260, 1510]},
+            {"name": "DERMS & AI Software", "values": [370, 510, 690, 890, 1080]}
+          ],
+          "cagr_bridge": {"from_index": 0, "to_index": 4, "label": "+14.1% CAGR"}
+        },
+        "insights": {
+          "title": "Structural Mix Shift",
+          "callout_metric": {"value": "25%", "label": "FY29E revenue from DERMS & AI software"},
+          "bullets": [
+            "DERMS software nearly triples (+31% CAGR), anchored by 5-year recurring utility enterprise agreements.",
+            "BESS integration grows +24% annually as modular containerized units cut site commissioning in half.",
+            "Core substations remain a stable cash-generating installed base for software cross-sell."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s07_100_stacked",
+      "archetype": "chart_exhibit",
+      "kicker": "Regional Mix",
+      "action_title": "North America and Europe sustain two-thirds of high-margin recurring demand",
+      "source": "Source: BloombergNEF Grid Outlook 2026; Regional TSO capex plans",
+      "content": {
+        "exhibit_number": "Exhibit 3",
+        "chart_title": "Addressable Grid-Edge Revenue Share by Region, 2024 vs 2030E",
+        "unit_subtitle": "Percentage of regional market share (top labels show total market size)",
+        "insight_position": "bottom",
+        "chart": {
+          "type": "100_stacked_column",
+          "categories": ["2024", "2026E", "2028E", "2030E"],
+          "column_totals": ["$83B", "$111B", "$146B", "$185B"],
+          "series": [
+            {"name": "North America", "values": [38, 41, 43, 44]},
+            {"name": "Western Europe", "values": [28, 27, 25, 24]},
+            {"name": "APAC Developed", "values": [20, 19, 19, 18]},
+            {"name": "Rest of World", "values": [14, 13, 13, 14]}
+          ]
+        },
+        "insights": {
+          "title": "Geographic Focus Implication",
+          "bullets": [
+            "North America expands from 38% to 44% share on federal grid resilience incentives and hyperscale load concentration; prioritize US Southeast and ERCOT sales coverage."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s08_horizontal_bar",
+      "archetype": "chart_exhibit",
+      "kicker": "Segment Prioritization",
+      "action_title": "Substation automation and BESS controls capture 61% of incremental profit pools",
+      "source": "Source: Utility CFO survey (n=118); Vendor margin benchmarking",
+      "content": {
+        "exhibit_number": "Exhibit 4",
+        "chart_title": "2030E Addressable Profit Pool by Grid-Edge Application",
+        "unit_subtitle": "USD billions EBITDA pool; right column shows 2025-2030E CAGR",
+        "insight_position": "right",
+        "chart": {
+          "type": "horizontal_bar",
+          "categories": [
+            "Substation Automation",
+            "BESS Controls & EMS",
+            "DERMS Orchestration",
+            "Dynamic Line Rating",
+            "Smart Metering Analytics",
+            "Legacy Switchgear Retrofit"
+          ],
+          "value_prefix": "$",
+          "value_suffix": "B",
+          "decimals": 1,
+          "highlight_indices": [0, 1, 2],
+          "series": [
+            {"name": "2030E EBITDA Pool", "values": [14.8, 12.4, 9.6, 5.8, 4.9, 3.7], "focal": true}
+          ],
+          "annotations": {
+            "header": "5-Yr CAGR",
+            "values": ["+16.5%", "+21.8%", "+19.4%", "+12.1%", "+8.4%", "+2.9%"]
+          }
+        },
+        "insights": {
+          "title": "Where to Play",
+          "bullets": [
+            "Top three segments combine scale ($36.8B EBITDA) with 16-22% annual expansion.",
+            "NorthStar already holds tier-1 certifications with 28 of the top 40 US utilities in substation automation.",
+            "Deprioritize standalone smart metering analytics where incumbent AMI vendors control data access."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s09_line_forecast",
+      "archetype": "chart_exhibit",
+      "kicker": "Margin Trajectory",
+      "action_title": "Recurring software scale lifts EBITDA margin to 19.5% while peers plateau near 15%",
+      "source": "Source: S&P Capital IQ peer filings; NorthStar transformation model",
+      "content": {
+        "exhibit_number": "Exhibit 5",
+        "chart_title": "EBITDA Margin Progression: NorthStar Plan vs Industrial Peer Median",
+        "unit_subtitle": "Adjusted EBITDA as % of net revenue (2026E-2029E shaded forecast)",
+        "insight_position": "right",
+        "chart": {
+          "type": "line",
+          "categories": ["2022", "2023", "2024", "2025", "2026E", "2027E", "2028E", "2029E"],
+          "value_suffix": "%",
+          "decimals": 1,
+          "forecast_start_index": 4,
+          "series": [
+            {"name": "NorthStar Target Plan", "values": [14.8, 15.3, 15.9, 16.4, 17.2, 18.1, 18.9, 19.5], "focal": true},
+            {"name": "Peer Median", "values": [14.5, 14.7, 14.9, 15.0, 15.1, 15.2, 15.3, 15.4], "focal": false, "dashed": true}
+          ]
+        },
+        "insights": {
+          "title": "Widening Margin Spread",
+          "callout_metric": {"value": "+410 bps", "label": "Projected margin advantage vs peers by 2029E"},
+          "bullets": [
+            "Gross margin on DERMS subscriptions exceeds 74%, driving structural operating leverage after 2027.",
+            "Modular hardware standardization contributes +130 bps through factory throughput and lower rework."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s10_donut_kpi",
+      "archetype": "chart_exhibit",
+      "kicker": "Capital Allocation",
+      "action_title": "72% of the $115M transformation envelope targets software R&D and modular capacity",
+      "source": "Source: NorthStar CFO Capital Committee; Engineering investment cases",
+      "content": {
+        "exhibit_number": "Exhibit 6",
+        "chart_title": "2026-2028 Transformation Capital Allocation by Initiative",
+        "unit_subtitle": "USD millions and % share of approved envelope",
+        "insight_position": "right",
+        "chart": {
+          "type": "donut",
+          "value_prefix": "$",
+          "value_suffix": "M",
+          "decimals": 0,
+          "center_kpi": {"value": "$115M", "label": "Total Envelope"},
+          "segments": [
+            {"label": "DERMS Cloud & AI Platform", "value": 46, "focal": true},
+            {"label": "Modular BESS Assembly Lines", "value": 37, "color": "#051C2C"},
+            {"label": "Utility Sales & GTM Enablement", "value": 18, "color": "#00A9F4"},
+            {"label": "ERP & Supply Chain Digital Twin", "value": 14, "color": "#94A3B8"}
+          ]
+        },
+        "insights": {
+          "title": "Stage-Gate Governance",
+          "bullets": [
+            "Capital releases in 3 tranches gated on recurring bookings milestones and factory yield targets.",
+            "Proceeds from non-core cabling divestiture ($85M-$95M) offset ~80% of cash outlay.",
+            "Minimum IRR hurdle of 22% enforced across all discretionary R&D workstreams."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s11_waterfall_bridge",
+      "archetype": "chart_exhibit",
+      "kicker": "Value Creation Bridge",
+      "action_title": "Commercial pricing, software attach, and modular ops bridge FY25 to $645M FY29 EBITDA",
+      "source": "Source: NorthStar Value Creation Model; Bottom-up business unit budgets",
+      "content": {
+        "exhibit_number": "Exhibit 7",
+        "chart_title": "NorthStar Adjusted EBITDA Bridge, FY25 Actual to FY29E Target",
+        "unit_subtitle": "USD millions, constant FX basis",
+        "insight_position": "none",
+        "chart": {
+          "type": "waterfall",
+          "value_prefix": "$",
+          "value_suffix": "M",
+          "decimals": 0,
+          "delta_bracket": {"from_index": 0, "to_index": 7, "label": "+$225M (+54%)"},
+          "steps": [
+            {"label": "FY25 Actual", "value": 420, "type": "total"},
+            {"label": "Pricing & Mix", "value": 68, "type": "delta"},
+            {"label": "DERMS Software", "value": 112, "type": "delta"},
+            {"label": "BESS Scale-Up", "value": 75, "type": "delta"},
+            {"label": "Gross Uplift", "value": 675, "type": "subtotal"},
+            {"label": "Modular Ops Cost", "value": 42, "type": "delta"},
+            {"label": "R&D & Wage Infl.", "value": -72, "type": "delta"},
+            {"label": "FY29E Target", "value": 645, "type": "total"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "s12_marimekko",
+      "archetype": "chart_exhibit",
+      "kicker": "Profit Pool Landscape",
+      "action_title": "North America substations and BESS controls form the single largest profit pool",
+      "source": "Source: Global Grid Profit Pool Database 2026; Team analysis",
+      "content": {
+        "exhibit_number": "Exhibit 8",
+        "chart_title": "Global Grid-Edge Revenue Pool by Region (Width) and Segment (Height), 2030E",
+        "unit_subtitle": "Column width proportional to regional market ($185B total); segment height shows mix %",
+        "insight_position": "none",
+        "chart": {
+          "type": "marimekko",
+          "value_prefix": "$",
+          "value_suffix": "B",
+          "segment_colors": {
+            "Substation Automation": "#051C2C",
+            "BESS Controls": "#2251FF",
+            "DERMS Software": "#00A9F4",
+            "Services & Analytics": "#94A3B8"
+          },
+          "columns": [
+            {
+              "label": "North America",
+              "width_value": 81,
+              "total_label": "$81B",
+              "segments": [
+                {"name": "Substation Automation", "value": 34},
+                {"name": "BESS Controls", "value": 31, "focal": true},
+                {"name": "DERMS Software", "value": 23},
+                {"name": "Services & Analytics", "value": 12}
+              ]
+            },
+            {
+              "label": "Western Europe",
+              "width_value": 45,
+              "total_label": "$45B",
+              "segments": [
+                {"name": "Substation Automation", "value": 30},
+                {"name": "BESS Controls", "value": 24, "focal": true},
+                {"name": "DERMS Software", "value": 28},
+                {"name": "Services & Analytics", "value": 18}
+              ]
+            },
+            {
+              "label": "APAC Dev.",
+              "width_value": 33,
+              "total_label": "$33B",
+              "segments": [
+                {"name": "Substation Automation", "value": 39},
+                {"name": "BESS Controls", "value": 29, "focal": true},
+                {"name": "DERMS Software", "value": 17},
+                {"name": "Services & Analytics", "value": 15}
+              ]
+            },
+            {
+              "label": "Rest of World",
+              "width_value": 26,
+              "total_label": "$26B",
+              "segments": [
+                {"name": "Substation Automation", "value": 46},
+                {"name": "BESS Controls", "value": 22, "focal": true},
+                {"name": "DERMS Software", "value": 14},
+                {"name": "Services & Analytics", "value": 18}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s13_scatter_quadrant",
+      "archetype": "chart_exhibit",
+      "kicker": "Portfolio Diagnostics",
+      "action_title": "Three software-enabled product lines sit in the high-growth, high-margin leader quadrant",
+      "source": "Source: NorthStar product P&L audit; Gartner Energy Market Guide 2026",
+      "content": {
+        "exhibit_number": "Exhibit 9",
+        "chart_title": "Business Unit Growth vs Adjusted EBITDA Margin (Bubble Size = FY25 Revenue)",
+        "unit_subtitle": "X-axis: 5-year market CAGR (%); Y-axis: Adjusted EBITDA margin (%)",
+        "insight_position": "right",
+        "chart": {
+          "type": "scatter_quadrant",
+          "x_label": "5-Year Segment Growth CAGR (%)",
+          "y_label": "EBITDA Margin (%)",
+          "x_range": [0, 26],
+          "y_range": [5, 36],
+          "x_median": 12,
+          "y_median": 18,
+          "quadrant_labels": {
+            "top_left": "Cash Cows (Optimize)",
+            "top_right": "Growth Leaders (Double Down)",
+            "bottom_left": "Divest / Harvest",
+            "bottom_right": "Scale for Margin"
+          },
+          "points": [
+            {"label": "DERMS Cloud", "x": 22.5, "y": 31.0, "size": 370, "focal": true},
+            {"label": "BESS EMS", "x": 20.0, "y": 24.5, "size": 640, "focal": true},
+            {"label": "Substation AI", "x": 16.5, "y": 22.0, "size": 520, "focal": true},
+            {"label": "HV Substations", "x": 6.5, "y": 21.5, "size": 1030, "color": "#051C2C"},
+            {"label": "Microgrid EPC", "x": 15.0, "y": 13.5, "size": 410, "color": "#00A9F4"},
+            {"label": "Field Services", "x": 8.0, "y": 19.5, "size": 310, "color": "#64748B"},
+            {"label": "LV Cabling", "x": 2.8, "y": 8.5, "size": 480, "color": "#C0392B"},
+            {"label": "Legacy Meters", "x": 4.2, "y": 11.0, "size": 290, "color": "#94A3B8"}
+          ]
+        },
+        "insights": {
+          "title": "Portfolio Actions",
+          "bullets": [
+            "Double R&D allocation into DERMS Cloud, BESS EMS, and Substation AI (top-right leaders).",
+            "Maintain HV Substations as a high-cash engine funding software expansion.",
+            "Divest LV Cabling and sunset Legacy Meters to lift blended corporate EBITDA margin by +140 bps."
+          ]
+        }
+      }
+    },
+    {
+      "id": "s14_multi_column",
+      "archetype": "multi_column",
+      "kicker": "Strategic Pillars",
+      "action_title": "Three integrated commercial and operational engines convert market tailwinds into margin",
+      "source": "Source: NorthStar commercial transformation blueprint; Pilot site results",
+      "content": {
+        "layout": "4+4+4",
+        "columns": [
+          {
+            "span": 4,
+            "header": "01  Software-Attached Selling",
+            "subtitle": "Commercial & Pricing Engine",
+            "accent_color": "#051C2C",
+            "style": "card",
+            "kpi": {"value": "65%", "label": "Target software attach rate (up from 22%)"},
+            "bullets": [
+              {"bold_prefix": "Bundled SKUs:", "text": "Embed 3-year telemetry and predictive diagnostics in every new substation bid."},
+              {"bold_prefix": "Value Pricing:", "text": "Transition from cost-plus quotes to outage-avoidance SLA tiers."},
+              {"bold_prefix": "Key Accounts:", "text": "Deploy 12 dedicated utility solution architects for top-25 investor-owned utilities."}
+            ],
+            "callout": {"title": "FY29 Impact", "body": "+$112M EBITDA via recurring software gross margin (74%)."}
+          },
+          {
+            "span": 4,
+            "header": "02  Modular Factory Network",
+            "subtitle": "Engineering & Supply Chain",
+            "accent_color": "#2251FF",
+            "style": "highlight",
+            "kpi": {"value": "24 wks", "label": "Standard delivery lead time (down from 52 wks)"},
+            "bullets": [
+              {"bold_prefix": "Design-to-Value:", "text": "Cut SKU variants by 60% using 4 pre-certified containerized BESS platforms."},
+              {"bold_prefix": "Dual Sourcing:", "text": "Qualify North American IGBT and transformer suppliers to cut tariff risk."},
+              {"bold_prefix": "Automated Test:", "text": "Digital-twin FAT cuts field commissioning labor by 38%."}
+            ],
+            "callout": {"title": "FY29 Impact", "body": "-18% unit manufacturing cost and $42M direct opex savings."}
+          },
+          {
+            "span": 4,
+            "header": "03  Grid-Edge Ecosystem",
+            "subtitle": "Partnerships & M&A",
+            "accent_color": "#00A9F4",
+            "style": "card",
+            "kpi": {"value": "$85M", "label": "Non-core divestiture proceeds recycling capital"},
+            "bullets": [
+              {"bold_prefix": "Bolt-On M&A:", "text": "Screen 6 European DERMS and inverter-firmware specialists for tuck-in acquisition."},
+              {"bold_prefix": "Hyperscaler Alliances:", "text": "Sign co-development agreements with 3 Tier-1 AI data-center operators."},
+              {"bold_prefix": "Open APIs:", "text": "Ensure IEEE 2030.5 and OpenADR compliance across all field controllers."}
+            ],
+            "callout": {"title": "FY29 Impact", "body": "Accelerates European recurring revenue mix by 24 months."}
+          }
+        ],
+        "bottom_banner": {
+          "label": "Execution Discipline",
+          "text": "All three engines report into a single Weekly Transformation Cadence with transparent P&L ownership by business-unit GMs."
+        }
+      }
+    },
+    {
+      "id": "s15_process_chevrons",
+      "archetype": "diagram_process_chevrons",
+      "kicker": "Delivery Methodology",
+      "action_title": "A four-stage deployment model cuts utility grid-edge commissioning from 18 to 9 months",
+      "source": "Source: NorthStar Delivery Excellence benchmark across 24 utility projects",
+      "content": {
+        "stages": [
+          {
+            "number": "01",
+            "title": "Grid Diagnostic",
+            "duration": "Weeks 1-4",
+            "items": [
+              "Load-flow & hosting-capacity audit",
+              "Interconnection bottleneck mapping",
+              "Baseline ROI & rate-base business case"
+            ],
+            "deliverable": "Signed Site Charter"
+          },
+          {
+            "number": "02",
+            "title": "Modular Design",
+            "duration": "Weeks 5-12",
+            "items": [
+              "Configure pre-certified BESS & RTU skids",
+              "SCADA / DERMS cybersecurity sign-off",
+              "Factory digital-twin simulation"
+            ],
+            "deliverable": "Frozen BOM & Twin"
+          },
+          {
+            "number": "03",
+            "title": "Factory Build & FAT",
+            "duration": "Weeks 13-28",
+            "items": [
+              "Parallel skid fabrication & firmware load",
+              "Automated factory acceptance testing",
+              "Pre-staged utility site civil works"
+            ],
+            "deliverable": "FAT Certified Units"
+          },
+          {
+            "number": "04",
+            "title": "Plug-In & SaaS Run",
+            "duration": "Weeks 29-36",
+            "items": [
+              "Rapid 14-day crane set & grid sync",
+              "Live AI dispatch & telemetry activation",
+              "5-year SLA performance monitoring"
+            ],
+            "deliverable": "Live SLA Operation"
+          }
+        ],
+        "enablers": [
+          {"title": "Unified Grid-Edge Data Fabric", "description": "Standardized IEC 61850 / IEEE 2030.5 telemetry pipeline across all hardware generations"},
+          {"title": "Cybersecurity & NERC CIP Governance", "description": "Zero-trust hardware enclave, signed OTA firmware updates, and continuous SOC compliance"}
+        ]
+      }
+    },
+    {
+      "id": "s16_issue_tree",
+      "archetype": "diagram_issue_tree",
+      "kicker": "MECE Value Decomposition",
+      "action_title": "MECE driver tree decomposes the $225M EBITDA target into 8 accountable workstreams",
+      "source": "Source: NorthStar Value Creation Office; Bottom-up initiative charters",
+      "content": {
+        "level_headers": ["Core Mandate", "Value Levers", "Accountable Initiatives & FY29 Impact"],
+        "root": {
+          "label": "Deliver +$225M Run-Rate EBITDA",
+          "sublabel": "FY25 $420M -> FY29E $645M",
+          "children": [
+            {
+              "label": "Commercial & Software Growth",
+              "sublabel": "+$180M Gross Uplift",
+              "highlight": true,
+              "children": [
+                {"label": "DERMS enterprise SaaS attach on new bids", "metric": "+$74M", "highlight": true},
+                {"label": "Installed-base analytics retrofit campaign", "metric": "+$38M", "highlight": true},
+                {"label": "Value-based SLA pricing & indexation", "metric": "+$42M"},
+                {"label": "Hyperscale data-center direct sales channel", "metric": "+$26M"}
+              ]
+            },
+            {
+              "label": "Supply Chain & Modular Ops",
+              "sublabel": "+$117M Efficiency",
+              "children": [
+                {"label": "Modular BESS skid standardization (-60% SKUs)", "metric": "+$55M"},
+                {"label": "Dual-source power electronics procurement", "metric": "+$34M"},
+                {"label": "Automated digital-twin FAT & commissioning", "metric": "+$28M"}
+              ]
+            },
+            {
+              "label": "Reinvestment & Inflation Offset",
+              "sublabel": "-$72M Net Investment",
+              "children": [
+                {"label": "Cloud R&D, cyber talent, and wage inflation", "metric": "-$72M"}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "s17_matrix_2x2",
+      "archetype": "diagram_matrix_2x2",
+      "kicker": "Initiative Prioritization",
+      "action_title": "Four no-regret initiatives combine high EBITDA impact with immediate execution readiness",
+      "source": "Source: Transformation Office feasibility scoring across 14 candidate initiatives",
+      "content": {
+        "x_axis": {"label": "Execution Readiness & Speed to Impact", "low": "Complex / >18 mos", "high": "Ready / <9 mos"},
+        "y_axis": {"label": "Run-Rate EBITDA Potential", "low": "Lower (<$15M)", "high": "High (>$30M)"},
+        "quadrants": {
+          "top_left": {
+            "title": "Strategic Big Bets",
+            "subtitle": "Sequence in Wave 2 with dedicated capex",
+            "items": [
+              "European DERMS bolt-on M&A integration",
+              "Next-gen solid-state substation transformer"
+            ]
+          },
+          "top_right": {
+            "title": "Priority Wave 1 (Execute Now)",
+            "subtitle": "Self-funding core of FY26-FY27 plan",
+            "highlight": true,
+            "items": [
+              "Substation + DERMS mandatory bundle",
+              "Modular 4-SKU BESS platform rollout"
+            ]
+          },
+          "bottom_left": {
+            "title": "Deprioritize / Exit",
+            "subtitle": "Reallocate capital & engineering headcount",
+            "items": [
+              "Commodity LV cabling capacity expansion",
+              "Standalone legacy AMI metering portal"
+            ]
+          },
+          "bottom_right": {
+            "title": "Tactical Quick Wins",
+            "subtitle": "Capture within 6 months via BU teams",
+            "items": [
+              "Aftermarket spare-parts price harmonization",
+              "Working-capital inventory turn reduction"
+            ]
+          }
+        },
+        "plotted_items": [
+          {"label": "DERMS Bundle", "x": 82, "y": 86, "highlight": true},
+          {"label": "Modular BESS", "x": 72, "y": 68, "highlight": true},
+          {"label": "EU Tuck-In M&A", "x": 26, "y": 76, "color": "#051C2C"},
+          {"label": "SLA Pricing", "x": 80, "y": 28, "color": "#00A9F4"}
+        ]
+      }
+    },
+    {
+      "id": "s18_layered_stack",
+      "archetype": "diagram_layered_stack",
+      "kicker": "Target Technology Architecture",
+      "action_title": "Four-layer open grid-edge architecture decouples recurring software from field hardware",
+      "source": "Source: NorthStar CTO Architecture Review Board; IEC 61850 / IEEE 2030.5 standards",
+      "content": {
+        "left_rail": {
+          "title": "Security & Compliance",
+          "items": [
+            "NERC CIP v7 controls",
+            "Zero-trust hardware root",
+            "Signed OTA firmware",
+            "24/7 OT SOC telemetry"
+          ]
+        },
+        "right_rail": {
+          "title": "Partner APIs",
+          "items": [
+            "ISO / RTO market bids",
+            "Utility SCADA / ADMS",
+            "Hyperscaler BMS feeds",
+            "OpenADR 3.0 webhooks"
+          ]
+        },
+        "layers": [
+          {
+            "name": "Enterprise Applications",
+            "subtitle": "Utility & C&I SaaS",
+            "highlight": true,
+            "modules": [
+              {"title": "DERMS Orchestrator", "detail": "Real-time fleet dispatch", "highlight": true},
+              {"title": "AI Load Forecaster", "detail": "15-min nodal ML model", "highlight": true},
+              {"title": "Asset Health Twin", "detail": "Predictive fault alerts"},
+              {"title": "Market Bid Optimizer", "detail": "Ancillary revenue stacking"}
+            ]
+          },
+          {
+            "name": "Unified Data & AI Platform",
+            "subtitle": "Cloud Core",
+            "modules": [
+              {"title": "Time-Series Lakehouse", "detail": "Sub-second grid telemetry"},
+              {"title": "Feature & ML Ops", "detail": "Continuous model retraining"},
+              {"title": "Digital Twin Registry", "detail": "Unified CIM topology"}
+            ]
+          },
+          {
+            "name": "Edge Control & Comms",
+            "subtitle": "Substation Gateway",
+            "modules": [
+              {"title": "Autonomous Edge OS", "detail": "Local islanding & ride-through"},
+              {"title": "Protocol Broker", "detail": "IEC 61850 / DNP3 / Modbus"},
+              {"title": "Private 5G / Fiber Mesh", "detail": "Redundant low-latency link"}
+            ]
+          },
+          {
+            "name": "Modular Field Hardware",
+            "subtitle": "Physical Layer",
+            "modules": [
+              {"title": "Smart Substations", "detail": "Digital protection relays"},
+              {"title": "Containerized BESS", "detail": "4-SKU modular inverters"},
+              {"title": "Grid-Forming Sensors", "detail": "Dynamic line rating"}
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "s19_transformation_shift",
+      "archetype": "diagram_transformation_shift",
+      "kicker": "Operating Model Shift",
+      "action_title": "Winning in grid-edge requires four fundamental shifts from project hardware to platform",
+      "source": "Source: NorthStar Organizational Health & Operating Model Diagnostic",
+      "content": {
+        "dimension_header": "Dimension",
+        "from_header": "FROM: Legacy Hardware Model",
+        "to_header": "TO: Platform-Led Grid-Edge Leader",
+        "rows": [
+          {
+            "dimension": "Commercial Offer",
+            "from_title": "One-off custom equipment bids",
+            "from_detail": "Competing on lowest upfront capex price with fragmented field add-ons",
+            "to_title": "Integrated hardware + 5-year SaaS SLA",
+            "to_detail": "Outcome-based uptime guarantees with recurring software subscriptions",
+            "impact": "65% Attach"
+          },
+          {
+            "dimension": "Engineering & Supply",
+            "from_title": "Bespoke engineer-to-order builds",
+            "from_detail": "Over 140 custom skid variants causing 52-week lead times and site rework",
+            "to_title": "4 pre-certified modular platforms",
+            "to_detail": "Configure-to-order assembly with digital-twin automated factory testing",
+            "impact": "-54% Lead Time"
+          },
+          {
+            "dimension": "Go-To-Market",
+            "from_title": "Regional hardware rep network",
+            "from_detail": "Transactional procurement relationships isolated from utility IT/grid planning",
+            "to_title": "Consultative solution-architect pods",
+            "to_detail": "Direct C-suite engagement with utility CTOs and hyperscale energy teams",
+            "impact": "2.1x Win Rate"
+          },
+          {
+            "dimension": "Capital & Governance",
+            "from_title": "Annual BU-siloed capex budgets",
+            "from_detail": "Evenly spread R&D funding across declining and growth lines alike",
+            "to_title": "Stage-gated portfolio allocation",
+            "to_detail": "Weekly Transformation Office cadence with strict 22% IRR funding gates",
+            "impact": "+310 bps"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s20_gantt_roadmap",
+      "archetype": "diagram_gantt_roadmap",
+      "kicker": "Implementation Plan",
+      "action_title": "Sequenced 18-month roadmap captures $78M in Wave 1 cash before scaling Wave 2 builds",
+      "source": "Source: NorthStar Transformation Office master schedule as of April 2026",
+      "content": {
+        "periods": ["Q2 26", "Q3 26", "Q4 26", "Q1 27", "Q2 27", "Q3 27"],
+        "today_at": 0.45,
+        "show_owner_column": true,
+        "owner_header": "Owner / Status",
+        "workstreams": [
+          {
+            "name": "1. Pricing & DERMS Bundling",
+            "owner": "CCO",
+            "status": "On Track",
+            "bars": [
+              {"label": "Playbook & Pricing", "start": 0.0, "end": 1.3, "highlight": true},
+              {"label": "Top-25 Utility Rollout", "start": 1.4, "end": 4.2, "color": "#051C2C"}
+            ],
+            "milestones": [{"at": 1.3, "label": "Bundle Live"}]
+          },
+          {
+            "name": "2. DERMS Cloud Platform v3",
+            "owner": "CTO",
+            "status": "On Track",
+            "bars": [
+              {"label": "Core Architecture", "start": 0.0, "end": 2.0, "color": "#0A3161"},
+              {"label": "AI Forecast & GA", "start": 2.1, "end": 5.0, "highlight": true}
+            ],
+            "milestones": [{"at": 3.5, "label": "v3.0 GA"}]
+          },
+          {
+            "name": "3. Modular BESS Factory Line",
+            "owner": "COO",
+            "status": "Watch",
+            "bars": [
+              {"label": "4-SKU Freeze", "start": 0.3, "end": 1.8, "color": "#1642B8"},
+              {"label": "Line Tooling & FAT", "start": 1.9, "end": 4.8, "color": "#00A9F4"}
+            ],
+            "milestones": [{"at": 4.8, "label": "24wk Takt"}]
+          },
+          {
+            "name": "4. LV Cabling Divestiture",
+            "owner": "CFO",
+            "status": "On Track",
+            "bars": [
+              {"label": "Carve-Out & CIM", "start": 0.0, "end": 1.6, "color": "#64748B"},
+              {"label": "Bids & Close", "start": 1.7, "end": 3.0, "color": "#051C2C"}
+            ],
+            "milestones": [{"at": 3.0, "label": "Cash Close"}]
+          },
+          {
+            "name": "5. EU Tuck-In M&A Execution",
+            "owner": "Corp Dev",
+            "status": "In Progress",
+            "bars": [
+              {"label": "Target Diligence", "start": 1.5, "end": 3.4, "color": "#0A3161"},
+              {"label": "PMI Integration", "start": 3.5, "end": 6.0, "highlight": true}
+            ],
+            "milestones": [{"at": 3.5, "label": "Sign SPA"}]
+          }
+        ],
+        "legend": [
+          {"label": "Priority / Focal Phase", "color": "#2251FF"},
+          {"label": "Core Execution Phase", "color": "#051C2C"},
+          {"label": "Key Milestone Gate", "color": "#051C2C"}
+        ]
+      }
+    },
+    {
+      "id": "s21_comparison_table",
+      "archetype": "comparison_table",
+      "kicker": "Competitive Benchmarking",
+      "action_title": "NorthStar target platform closes the software gap while preserving hardware cost leadership",
+      "source": "Source: Independent utility RFP scoring (n=34 tenders); Public filings; Team analysis",
+      "content": {
+        "header_style": "dark",
+        "headers": [
+          "Capability / Benchmark",
+          "NorthStar (FY25)",
+          "NorthStar (Target)",
+          "Tier-1 Global OEM",
+          "Pure-Play DERMS",
+          "Priority"
+        ],
+        "column_widths": [2.4, 1.1, 1.2, 1.1, 1.1, 1.0],
+        "column_alignments": ["left", "center", "center", "center", "center", "center"],
+        "highlight_cols": [2],
+        "highlight_rows": [5],
+        "rows": [
+          ["Substation Hardware & Reliability", "harvey:100", "harvey:100", "harvey:100", "harvey:0", {"pill": "Defend", "tone": "positive"}],
+          ["Modular BESS Lead Time (<24 wks)", "harvey:25", "harvey:100", "harvey:50", "harvey:0", {"pill": "Critical", "tone": "accent"}],
+          ["Cloud DERMS & AI Load Forecasting", "harvey:25", "harvey:75", "harvey:75", "harvey:100", {"pill": "Build", "tone": "accent"}],
+          ["NERC CIP Zero-Trust Edge Security", "harvey:75", "harvey:100", "harvey:75", "harvey:50", {"pill": "Defend", "tone": "positive"}],
+          ["Open IEEE 2030.5 Multi-Vendor API", "harvey:50", "harvey:100", "harvey:25", "harvey:75", {"pill": "Differentiate", "tone": "warning"}],
+          ["Blended Corporate EBITDA Margin", "16.4%", "19.5%", "15.8%", "24.0%", {"pill": "+310 bps", "tone": "positive"}],
+          ["Average Bid Turnaround (Days)", "28", "12", "24", "15", {"pill": "Fast Track", "tone": "neutral"}]
+        ],
+        "takeaway": "Strategic Positioning: Combining tier-1 substation reliability with modular 24-week BESS delivery and open DERMS software creates a defensible moat neither legacy OEMs nor software-only entrants replicate."
+      }
+    },
+    {
+      "id": "s22_porters_five_forces",
+      "archetype": "diagram_porters_five_forces",
+      "kicker": "Industry Structure",
+      "action_title": "High switching costs and utility qualification moats insulate grid software from new-entrant price erosion",
+      "source": "Source: FERC grid vendor filings; Utility procurement interviews (n=18); Team analysis",
+      "content": {
+        "new_entrants": {
+          "title": "Threat of New Entrants",
+          "rating": "LOW",
+          "bullets": ["24-month NERC CIP security certification barrier", "Strict 99.99% utility uptime SLA requirements"]
+        },
+        "suppliers": {
+          "title": "Supplier Power",
+          "rating": "HIGH",
+          "bullets": ["IGBT & LFP cell supply concentrated in 4 Asian OEMs", "18-week transformer lead-time bottleneck"]
+        },
+        "rivalry": {
+          "title": "Competitive Rivalry",
+          "rating": "MEDIUM",
+          "bullets": ["Top 3 OEMs hold 64% share in substation hardware", "Software-led differentiation reduces pure price wars"]
+        },
+        "buyers": {
+          "title": "Buyer Power",
+          "rating": "MEDIUM",
+          "bullets": ["Top 25 IOUs represent 52% of North American capex", "Multi-year rate-base lock-in offsets tender pressure"]
+        },
+        "substitutes": {
+          "title": "Threat of Substitutes",
+          "rating": "LOW",
+          "bullets": ["In-house utility SCADA lacks AI DERMS dispatch", "Peaker gas plants face state decarbonization caps"]
+        },
+        "synthesis": "Industry Verdict: Moderate-to-high structural attractiveness; hardware-software integration insulates margins against pure-play software entrants."
+      }
+    },
+    {
+      "id": "s23_matrix_3x3",
+      "archetype": "diagram_matrix_3x3",
+      "kicker": "Risk & Mitigation",
+      "action_title": "Three execution risks sit in the high-impact zone and require pre-funded supply and software buffers",
+      "source": "Source: Transformation Risk Register; Vendor SLA audit",
+      "content": {
+        "mode": "risk_heatmap",
+        "y_axis": {"label": "Likelihood", "ticks": ["Low", "Medium", "High"]},
+        "x_axis": {"label": "Financial Impact", "ticks": ["Low", "Medium", "High"]},
+        "items": [
+          {"label": "R1: LFP Cell Bottleneck", "x": 2, "y": 2, "highlight": true},
+          {"label": "R2: DERMS v3.0 Slip", "x": 2, "y": 1, "highlight": true},
+          {"label": "R3: EU PMI Churn", "x": 1, "y": 2},
+          {"label": "R4: Tariff Spike", "x": 1, "y": 1},
+          {"label": "R5: FX Volatility", "x": 0, "y": 1},
+          {"label": "R6: Minor Permitting", "x": 0, "y": 0}
+        ],
+        "sidebar": {
+          "title": "Priority Mitigations",
+          "items": [
+            {"code": "R1", "action": "Lock 2-year dual-source cell offtake + 8-week safety buffer"},
+            {"code": "R2", "action": "Stage-gate biweekly sprints with shadow legacy fallback"},
+            {"code": "R3", "action": "Retain 100% of EU engineering leads via 24-mo earn-out"},
+            {"code": "R4", "action": "Shift EU/US final assembly to domestic FTZ plants"}
+          ]
+        }
+      }
+    },
+    {
+      "id": "s24_tam_sam_som",
+      "archetype": "diagram_tam_sam_som",
+      "kicker": "Market Sizing",
+      "action_title": "Bottom-up utility pipeline supports a $1.4B serviceable obtainable market by FY28",
+      "source": "Source: IEA Grid Capex 2025; FERC Form 1; NorthStar bottom-up CRM pipeline",
+      "content": {
+        "tiers": [
+          {
+            "code": "TAM",
+            "title": "Global Grid Modernization & Storage",
+            "value": "$84.0B",
+            "share": "100%",
+            "formula": "310 global utilities x $271M avg annual transmission, BESS & automation spend"
+          },
+          {
+            "code": "SAM",
+            "title": "NA & EU Utility-Scale BESS + DERMS",
+            "value": "$18.5B",
+            "share": "22% of TAM",
+            "formula": "92 Tier-1/2 IOUs & TSOs in North America and EU-15 x $201M addressable grid-edge capex"
+          },
+          {
+            "code": "SOM",
+            "title": "NorthStar Target 3-Year Capture",
+            "value": "$1.4B",
+            "share": "7.6% of SAM",
+            "formula": "35 contracted utility accounts x $40M average multi-year BESS + DERMS SaaS award"
+          }
+        ]
+      }
+    },
+    {
+      "id": "s25_funnel",
+      "archetype": "diagram_funnel",
+      "kicker": "Commercial Pipeline",
+      "action_title": "Fixing the technical-pilot-to-MSA bottleneck unlocks $180M in annual recurring bookings",
+      "source": "Source: NorthStar Salesforce FY25 funnel audit (n=412 utility opportunities)",
+      "content": {
+        "stages": [
+          {"label": "Qualified Utility RFPs", "metric": "412 deals ($1.9B)", "driver": "Strong inbound driven by IRA/grid congestion mandates"},
+          {"label": "Technical Shortlist", "metric": "185 deals ($920M)", "conversion": "45%", "driver": "Hardware reliability passes initial screening"},
+          {"label": "Paid Field Pilot", "metric": "62 deals ($380M)", "conversion": "34% (-Drop)", "tone": "drop", "driver": "Bottleneck: 14-week custom SCADA integration delays pilots"},
+          {"label": "Signed Multi-Year MSA", "metric": "35 deals ($240M)", "conversion": "56%", "driver": "Pre-certified IEEE 2030.5 connector cuts MSA cycle by 8 weeks"}
+        ]
+      }
+    },
+    {
+      "id": "s26_swot_tows",
+      "archetype": "diagram_swot_tows",
+      "kicker": "Strategic Positioning",
+      "action_title": "TOWS pairing converts substation incumbency and IRA tailwinds into software-led expansion",
+      "source": "Source: Executive Strategy Workshop; Competitor capability benchmark",
+      "content": {
+        "strengths": ["42% installed base in North American substations", "Lowest modular BESS manufacturing cost ($142/kWh)", "Tier-1 balance sheet with 1.2x net leverage"],
+        "weaknesses": ["Legacy DERMS UI lags pure-play cloud rivals", "24-week custom BESS delivery lead time", "Underweight EU utility channel presence"],
+        "opportunities": ["$18.5B NA/EU grid-edge & storage supercycle", "Utilities consolidating hardware + software vendors", "Tuck-in EU SCADA targets at 8-9x EBITDA"],
+        "threats": ["Asian LFP OEMs entering US utility tenders", "Cybersecurity compliance tightening (NERC CIP v7)", "Utility rate-case approval delays in 2026"],
+        "tows": [
+          {"code": "SO (Growth)", "action": "Bundle DERMS v3 with substation hardware across top-25 IOU accounts"},
+          {"code": "WO (Fix)", "action": "Acquire EU grid-software specialist to close UI & channel gaps"},
+          {"code": "ST (Defend)", "action": "Use NERC CIP zero-trust edge certification to block low-cost imports"},
+          {"code": "WT (Hedge)", "action": "Standardize 4 modular BESS SKUs to cut lead times from 24 to 14 wks"}
+        ]
+      }
+    },
+    {
+      "id": "s27_bmc",
+      "archetype": "diagram_business_model_canvas",
+      "kicker": "Operating & Revenue Model",
+      "action_title": "Integrated hardware-plus-SaaS model shifts NorthStar from one-off capex to 42% recurring margin",
+      "source": "Source: NorthStar Target Operating Model Blueprint",
+      "content": {
+        "blocks": {
+          "key_partners": ["LFP battery cell OEMs (dual-sourced)", "Regional EPC installation contractors", "Cloud hyperscalers (AWS/Azure GovCloud)"],
+          "key_activities": ["Modular BESS assembly & factory FAT", "AI load & dispatch algorithm R&D", "24/7 NERC-compliant NOC monitoring"],
+          "key_resources": ["42% substation installed base", "IEEE 2030.5 open API platform", "Automated Texas & EU assembly lines"],
+          "value_propositions": ["Turnkey 14-week modular BESS + DERMS", "Zero-trust NERC CIP edge compliance", "18% lower LCOE via AI dispatch optimization"],
+          "customer_relationships": ["10-year performance SLA contracts", "Dedicated utility account engineers", "Quarterly grid-value reviews"],
+          "channels": ["Direct IOU/TSO enterprise sales", "Co-bidding with Tier-1 EPCs", "Utility regulatory & FERC working groups"],
+          "customer_segments": ["North American Investor-Owned Utilities", "European Transmission System Operators", "Hyperscale data-center microgrids"],
+          "cost_structure": ["LFP cell & inverter BOM (58% of COGS)", "Modular factory labor & FTZ logistics", "Cloud telemetry & R&D engineering (11% of rev)"],
+          "revenue_streams": ["Turnkey BESS hardware sales ($680M FY28)", "Recurring DERMS SaaS ($12/kW-yr, 78% GM)", "Performance-based grid-ancillary gainshare"]
+        }
+      }
+    },
+    {
+      "id": "s28_fishbone",
+      "archetype": "diagram_fishbone",
+      "kicker": "Root-Cause Analysis",
+      "action_title": "BESS delivery delays stem from custom engineering proliferation and single-source cell bottlenecks",
+      "source": "Source: COO Plant Operations Diagnostic (n=48 deliveries, FY25)",
+      "content": {
+        "effect": "24-Week BESS Delivery Slip (+10 wks vs SLA)",
+        "categories": [
+          {"name": "Product Design", "causes": ["19 bespoke enclosure SKUs", "Late customer SCADA spec changes"]},
+          {"name": "Supply Chain", "causes": ["Single-source LFP cell vendor", "18-week transformer backlog"]},
+          {"name": "Manufacturing", "causes": ["Manual harness wiring on line 2", "No pre-FAT software emulation"]},
+          {"name": "Field & Permitting", "causes": ["Sequential utility site inspections", "Missing pre-approved UL9540A docs"]}
+        ]
+      }
+    },
+    {
+      "id": "s29_hub_and_spoke",
+      "archetype": "diagram_hub_and_spoke",
+      "kicker": "Organizational Alignment (7S)",
+      "action_title": "Six organizational pillars align around grid reliability to execute the software-led pivot",
+      "source": "Source: McKinsey 7S Organizational Diagnostic; Executive alignment interviews",
+      "content": {
+        "center": {"title": "Shared Values", "detail": "Grid Reliability + Digital Speed"},
+        "nodes": [
+          {"category": "Hard S", "title": "Strategy", "detail": "Hardware + DERMS bundle for top-25 utilities", "highlight": true},
+          {"category": "Hard S", "title": "Structure", "detail": "2-P&L model: Modular Storage & Grid Software"},
+          {"category": "Hard S", "title": "Systems", "detail": "Unified ERP-to-CRM quote-to-cash & telemetry", "highlight": true},
+          {"category": "Soft S", "title": "Staff", "detail": "Hire 65 cloud & OT cybersecurity engineers"},
+          {"category": "Soft S", "title": "Style", "detail": "Biweekly sprint cadence with CFO value gates"},
+          {"category": "Soft S", "title": "Skills", "detail": "Solution-selling shift from hardware-only bidding"}
+        ]
+      }
+    },
+    {
+      "id": "s30_cover_light",
+      "archetype": "cover_light",
+      "notes": "Clean light-theme closing cover for Q&A and technical appendix.",
+      "content": {
+        "kicker": "Appendix & Backup Materials",
+        "title": "Detailed Financial Model, Sensitivity Cases & Regional Deep Dives",
+        "subtitle": "Prepared for the NorthStar Energy Systems Board of Directors",
+        "metadata": {
+          "client": "NorthStar Energy Systems",
+          "author": "Strategy & Operations Practice",
+          "date": "April 2026",
+          "confidentiality": "CONFIDENTIAL"
+        }
+      }
+    }
+  ]
+}

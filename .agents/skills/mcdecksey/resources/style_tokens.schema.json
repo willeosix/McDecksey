@@ -1,0 +1,1070 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mcdecksey.local/schemas/style_tokens.schema.json",
+  "title": "McDecksey Corporate Slide Design System Tokens",
+  "description": "Strict design-token contract for 16:9 widescreen consulting slide systems compatible with Microsoft PowerPoint (960x540 pt) and Google Slides (720x405 pt).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "canvas",
+    "colors",
+    "color_presets",
+    "typography",
+    "grid_and_margins",
+    "strokes_and_rules",
+    "chart_rules",
+    "diagram_rules",
+    "table_rules",
+    "archetypes"
+  ],
+  "$defs": {
+    "hexColor": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$",
+      "description": "Six-digit uppercase or lowercase sRGB hex color string (#RRGGBB)."
+    },
+    "canvasDimensions": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "width_in",
+        "height_in",
+        "width_pt",
+        "height_pt",
+        "width_emu",
+        "height_emu",
+        "aspect_ratio"
+      ],
+      "properties": {
+        "width_in": { "type": "number", "exclusiveMinimum": 0 },
+        "height_in": { "type": "number", "exclusiveMinimum": 0 },
+        "width_pt": { "type": "number", "exclusiveMinimum": 0 },
+        "height_pt": { "type": "number", "exclusiveMinimum": 0 },
+        "width_emu": { "type": "integer", "exclusiveMinimum": 0 },
+        "height_emu": { "type": "integer", "exclusiveMinimum": 0 },
+        "aspect_ratio": { "type": "string", "minLength": 1 }
+      }
+    },
+    "dimensionMeasure": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["ratio", "in", "pt"],
+      "properties": {
+        "ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "in": { "type": "number", "minimum": 0 },
+        "pt": { "type": "number", "minimum": 0 },
+        "pt_gslides": { "type": "number", "minimum": 0 }
+      }
+    },
+    "zoneBox": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "y_start_ratio",
+        "y_end_ratio",
+        "y_start_in",
+        "y_end_in",
+        "height_in"
+      ],
+      "properties": {
+        "y_start_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y_end_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y_start_in": { "type": "number", "minimum": 0 },
+        "y_end_in": { "type": "number", "minimum": 0 },
+        "height_in": { "type": "number", "minimum": 0 },
+        "y_start_pt": { "type": "number", "minimum": 0 },
+        "y_end_pt": { "type": "number", "minimum": 0 },
+        "divider_y_in": { "type": "number", "minimum": 0 },
+        "divider_y_ratio": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "columnPreset": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["col_spans", "columns"],
+      "properties": {
+        "col_spans": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "minimum": 1, "maximum": 12 }
+        },
+        "columns": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["x_in", "width_in", "x_ratio", "width_ratio", "span_cols"],
+            "properties": {
+              "x_in": { "type": "number", "minimum": 0 },
+              "width_in": { "type": "number", "exclusiveMinimum": 0 },
+              "x_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+              "width_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+              "span_cols": { "type": "integer", "minimum": 1, "maximum": 12 }
+            }
+          }
+        }
+      }
+    },
+    "fontStack": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["display_serif", "body_sans"],
+      "properties": {
+        "display_serif": { "type": "string", "minLength": 1 },
+        "body_sans": { "type": "string", "minLength": 1 },
+        "mono": { "type": "string", "minLength": 1 }
+      }
+    },
+    "typeStyle": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["role_family", "size_pt", "weight", "italic", "line_height", "color_ref"],
+      "properties": {
+        "role_family": {
+          "type": "string",
+          "enum": ["display_serif", "body_sans", "mono"]
+        },
+        "size_pt": { "type": "number", "exclusiveMinimum": 0 },
+        "size_pt_gslides": { "type": "number", "exclusiveMinimum": 0 },
+        "weight": {
+          "type": "string",
+          "enum": ["regular", "medium", "semibold", "bold"]
+        },
+        "italic": { "type": "boolean" },
+        "line_height": { "type": "number", "minimum": 0.8, "maximum": 3.0 },
+        "color_ref": { "type": "string", "minLength": 1 },
+        "letter_spacing_pt": { "type": "number" },
+        "space_before_pt": { "type": "number", "minimum": 0 },
+        "space_after_pt": { "type": "number", "minimum": 0 },
+        "max_lines": { "type": "integer", "minimum": 1 },
+        "max_chars_per_line": { "type": "integer", "minimum": 1 },
+        "uppercase": { "type": "boolean" },
+        "align": {
+          "type": "string",
+          "enum": ["left", "center", "right", "justify"]
+        }
+      }
+    },
+    "strokeSpec": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["width_pt", "color", "style"],
+      "properties": {
+        "width_pt": { "type": "number", "minimum": 0 },
+        "color": { "$ref": "#/$defs/hexColor" },
+        "style": {
+          "type": "string",
+          "enum": ["solid", "dashed", "dotted", "none"]
+        }
+      }
+    },
+    "colorPreset": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "dark_anchor",
+        "focal_accent",
+        "secondary_accent",
+        "positive",
+        "negative",
+        "surface_tint"
+      ],
+      "properties": {
+        "label": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "dark_anchor": { "$ref": "#/$defs/hexColor" },
+        "focal_accent": { "$ref": "#/$defs/hexColor" },
+        "secondary_accent": { "$ref": "#/$defs/hexColor" },
+        "positive": { "$ref": "#/$defs/hexColor" },
+        "negative": { "$ref": "#/$defs/hexColor" },
+        "warning": { "$ref": "#/$defs/hexColor" },
+        "surface_tint": { "$ref": "#/$defs/hexColor" },
+        "table_highlight": { "$ref": "#/$defs/hexColor" },
+        "on_dark_accent": { "$ref": "#/$defs/hexColor" },
+        "neutral_muted": { "$ref": "#/$defs/hexColor" },
+        "neutral_light": { "$ref": "#/$defs/hexColor" },
+        "chart_sequential": {
+          "type": "array",
+          "minItems": 4,
+          "items": { "$ref": "#/$defs/hexColor" }
+        }
+      }
+    },
+    "archetypeSpec": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "description",
+        "canvas_mode",
+        "show_header_rule",
+        "show_footer",
+        "default_grid"
+      ],
+      "properties": {
+        "description": { "type": "string", "minLength": 1 },
+        "canvas_mode": {
+          "type": "string",
+          "enum": ["light", "dark", "split"]
+        },
+        "show_header_rule": { "type": "boolean" },
+        "show_footer": { "type": "boolean" },
+        "default_grid": { "type": "string", "minLength": 1 },
+        "recommended_density": { "type": "string" },
+        "primary_elements": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "system_name",
+        "version",
+        "extracted_at",
+        "corpus_stats"
+      ],
+      "properties": {
+        "system_name": { "type": "string", "minLength": 1 },
+        "brand_family": { "type": "string" },
+        "version": { "type": "string", "minLength": 1 },
+        "extracted_at": { "type": "string", "minLength": 1 },
+        "extractor": { "type": "string" },
+        "corpus_stats": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "pdfs_scanned",
+            "pages_scanned",
+            "landscape_pages",
+            "portrait_pages"
+          ],
+          "properties": {
+            "pdfs_scanned": { "type": "integer", "minimum": 0 },
+            "pdfs_failed": { "type": "integer", "minimum": 0 },
+            "pages_scanned": { "type": "integer", "minimum": 0 },
+            "landscape_pages": { "type": "integer", "minimum": 0 },
+            "portrait_pages": { "type": "integer", "minimum": 0 },
+            "widescreen_16x9_pages": { "type": "integer", "minimum": 0 },
+            "other_landscape_pages": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    },
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "default_theme",
+        "widescreen_16x9",
+        "google_slides_16x9"
+      ],
+      "properties": {
+        "default_theme": {
+          "const": "modern_16x9"
+        },
+        "widescreen_16x9": {
+          "allOf": [
+            { "$ref": "#/$defs/canvasDimensions" },
+            {
+              "type": "object",
+              "properties": {
+                "width_pt": { "const": 960 },
+                "height_pt": { "const": 540 },
+                "aspect_ratio": { "const": "16:9" }
+              }
+            }
+          ]
+        },
+        "google_slides_16x9": {
+          "allOf": [
+            { "$ref": "#/$defs/canvasDimensions" },
+            {
+              "type": "object",
+              "required": ["scale_from_pptx_16x9"],
+              "properties": {
+                "width_pt": { "const": 720 },
+                "height_pt": { "const": 405 },
+                "scale_from_pptx_16x9": { "const": 0.75 }
+              }
+            }
+          ]
+        },
+        "observed_page_sizes_pt": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["width_pt", "height_pt", "aspect_class", "page_count"],
+            "properties": {
+              "width_pt": { "type": "number" },
+              "height_pt": { "type": "number" },
+              "aspect_class": { "type": "string" },
+              "page_count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "colors": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "backgrounds",
+        "text",
+        "accents",
+        "chart_palettes"
+      ],
+      "properties": {
+        "backgrounds": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/hexColor" },
+          "required": [
+            "canvas_light",
+            "canvas_dark",
+            "canvas_tinted",
+            "callout_bg",
+            "card_bg",
+            "section_divider_bg"
+          ],
+          "properties": {
+            "canvas_light": { "$ref": "#/$defs/hexColor" },
+            "canvas_dark": { "$ref": "#/$defs/hexColor" },
+            "canvas_tinted": { "$ref": "#/$defs/hexColor" },
+            "callout_bg": { "$ref": "#/$defs/hexColor" },
+            "callout_dark_bg": { "$ref": "#/$defs/hexColor" },
+            "card_bg": { "$ref": "#/$defs/hexColor" },
+            "section_divider_bg": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "text": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/hexColor" },
+          "required": [
+            "primary",
+            "secondary",
+            "muted",
+            "on_dark",
+            "on_dark_muted",
+            "accent",
+            "footnote",
+            "slide_number"
+          ],
+          "properties": {
+            "primary": { "$ref": "#/$defs/hexColor" },
+            "secondary": { "$ref": "#/$defs/hexColor" },
+            "muted": { "$ref": "#/$defs/hexColor" },
+            "on_dark": { "$ref": "#/$defs/hexColor" },
+            "on_dark_muted": { "$ref": "#/$defs/hexColor" },
+            "accent": { "$ref": "#/$defs/hexColor" },
+            "footnote": { "$ref": "#/$defs/hexColor" },
+            "slide_number": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "accents": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/hexColor" },
+          "required": [
+            "primary",
+            "deep_navy",
+            "bright_blue",
+            "cyan",
+            "positive",
+            "negative",
+            "neutral_dark",
+            "neutral_mid",
+            "neutral_light"
+          ],
+          "properties": {
+            "primary": { "$ref": "#/$defs/hexColor" },
+            "deep_navy": { "$ref": "#/$defs/hexColor" },
+            "bright_blue": { "$ref": "#/$defs/hexColor" },
+            "cyan": { "$ref": "#/$defs/hexColor" },
+            "teal": { "$ref": "#/$defs/hexColor" },
+            "positive": { "$ref": "#/$defs/hexColor" },
+            "negative": { "$ref": "#/$defs/hexColor" },
+            "warning": { "$ref": "#/$defs/hexColor" },
+            "neutral_dark": { "$ref": "#/$defs/hexColor" },
+            "neutral_mid": { "$ref": "#/$defs/hexColor" },
+            "neutral_light": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "chart_palettes": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "sequential",
+            "categorical",
+            "focal_vs_muted",
+            "positive_negative_bridge",
+            "borders_and_rules",
+            "table_fills"
+          ],
+          "properties": {
+            "sequential": {
+              "type": "array",
+              "minItems": 4,
+              "items": { "$ref": "#/$defs/hexColor" }
+            },
+            "categorical": {
+              "type": "array",
+              "minItems": 4,
+              "items": { "$ref": "#/$defs/hexColor" }
+            },
+            "focal_vs_muted": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/hexColor" },
+              "required": [
+                "focal_primary",
+                "focal_secondary",
+                "muted_primary",
+                "muted_secondary",
+                "muted_light"
+              ],
+              "properties": {
+                "focal_primary": { "$ref": "#/$defs/hexColor" },
+                "focal_secondary": { "$ref": "#/$defs/hexColor" },
+                "muted_primary": { "$ref": "#/$defs/hexColor" },
+                "muted_secondary": { "$ref": "#/$defs/hexColor" },
+                "muted_light": { "$ref": "#/$defs/hexColor" }
+              }
+            },
+            "positive_negative_bridge": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/hexColor" },
+              "required": [
+                "start_total",
+                "positive",
+                "negative",
+                "subtotal",
+                "end_total",
+                "connector"
+              ],
+              "properties": {
+                "start_total": { "$ref": "#/$defs/hexColor" },
+                "positive": { "$ref": "#/$defs/hexColor" },
+                "negative": { "$ref": "#/$defs/hexColor" },
+                "subtotal": { "$ref": "#/$defs/hexColor" },
+                "end_total": { "$ref": "#/$defs/hexColor" },
+                "connector": { "$ref": "#/$defs/hexColor" }
+              }
+            },
+            "borders_and_rules": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/hexColor" },
+              "required": [
+                "header_rule",
+                "axis_line",
+                "gridline",
+                "card_border",
+                "table_header_rule",
+                "table_row_rule",
+                "callout_border",
+                "connector_line"
+              ],
+              "properties": {
+                "header_rule": { "$ref": "#/$defs/hexColor" },
+                "axis_line": { "$ref": "#/$defs/hexColor" },
+                "gridline": { "$ref": "#/$defs/hexColor" },
+                "card_border": { "$ref": "#/$defs/hexColor" },
+                "table_header_rule": { "$ref": "#/$defs/hexColor" },
+                "table_row_rule": { "$ref": "#/$defs/hexColor" },
+                "callout_border": { "$ref": "#/$defs/hexColor" },
+                "connector_line": { "$ref": "#/$defs/hexColor" }
+              }
+            },
+            "table_fills": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/hexColor" },
+              "required": [
+                "header_dark_bg",
+                "header_light_bg",
+                "row_even_bg",
+                "row_odd_bg",
+                "highlight_bg",
+                "total_row_bg",
+                "harvey_filled",
+                "harvey_empty",
+                "harvey_stroke"
+              ],
+              "properties": {
+                "header_dark_bg": { "$ref": "#/$defs/hexColor" },
+                "header_light_bg": { "$ref": "#/$defs/hexColor" },
+                "row_even_bg": { "$ref": "#/$defs/hexColor" },
+                "row_odd_bg": { "$ref": "#/$defs/hexColor" },
+                "highlight_bg": { "$ref": "#/$defs/hexColor" },
+                "total_row_bg": { "$ref": "#/$defs/hexColor" },
+                "harvey_filled": { "$ref": "#/$defs/hexColor" },
+                "harvey_empty": { "$ref": "#/$defs/hexColor" },
+                "harvey_stroke": { "$ref": "#/$defs/hexColor" }
+              }
+            }
+          }
+        },
+        "extracted_frequencies": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["hex", "count"],
+              "properties": {
+                "hex": { "$ref": "#/$defs/hexColor" },
+                "count": { "type": "integer", "minimum": 1 },
+                "share_pct": { "type": "number", "minimum": 0, "maximum": 100 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "color_presets": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "$ref": "#/$defs/colorPreset" },
+      "required": [
+        "mckinsey_classic",
+        "bold_vibrant",
+        "minimalist_monochrome",
+        "blue_white_pop_red",
+        "soft_pastels",
+        "earth_tones",
+        "black_yellow_impact",
+        "ocean_blues_greens",
+        "luxury_gold_navy",
+        "modern_gradient",
+        "neutral_bold_accent",
+        "ocean_blue_serenity",
+        "watermelon_sorbet",
+        "autumn_harvest",
+        "mint_chocolate",
+        "oceanic_blue_symphony",
+        "monochrome_chic_bliss",
+        "retro_lizard_groove",
+        "java_ocean_breeze"
+      ]
+    },
+    "typography": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": ["font_stacks", "hierarchy"],
+      "properties": {
+        "font_stacks": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/fontStack" },
+          "required": ["universal_fallback", "brand_primary"],
+          "properties": {
+            "universal_fallback": {
+              "allOf": [
+                { "$ref": "#/$defs/fontStack" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "display_serif": { "const": "Georgia" },
+                    "body_sans": { "const": "Arial" }
+                  }
+                }
+              ]
+            },
+            "brand_primary": {
+              "allOf": [
+                { "$ref": "#/$defs/fontStack" },
+                {
+                  "type": "object",
+                  "properties": {
+                    "display_serif": { "const": "Bower" },
+                    "body_sans": { "const": "McKinsey Sans" }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "hierarchy": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/typeStyle" },
+          "required": [
+            "cover_title",
+            "cover_subtitle",
+            "eyebrow_kicker",
+            "action_title",
+            "subtitle_lead",
+            "section_header",
+            "body_primary",
+            "body_secondary",
+            "kpi_hero_number",
+            "kpi_label",
+            "chart_title",
+            "chart_subtitle_unit",
+            "chart_axis_label",
+            "chart_data_label",
+            "table_header",
+            "table_cell",
+            "diagram_node_title",
+            "diagram_node_body",
+            "footnote_source",
+            "slide_number"
+          ],
+          "properties": {
+            "cover_title": { "$ref": "#/$defs/typeStyle" },
+            "cover_subtitle": { "$ref": "#/$defs/typeStyle" },
+            "eyebrow_kicker": { "$ref": "#/$defs/typeStyle" },
+            "action_title": { "$ref": "#/$defs/typeStyle" },
+            "subtitle_lead": { "$ref": "#/$defs/typeStyle" },
+            "section_header": { "$ref": "#/$defs/typeStyle" },
+            "body_primary": { "$ref": "#/$defs/typeStyle" },
+            "body_secondary": { "$ref": "#/$defs/typeStyle" },
+            "kpi_hero_number": { "$ref": "#/$defs/typeStyle" },
+            "kpi_label": { "$ref": "#/$defs/typeStyle" },
+            "chart_title": { "$ref": "#/$defs/typeStyle" },
+            "chart_subtitle_unit": { "$ref": "#/$defs/typeStyle" },
+            "chart_axis_label": { "$ref": "#/$defs/typeStyle" },
+            "chart_data_label": { "$ref": "#/$defs/typeStyle" },
+            "table_header": { "$ref": "#/$defs/typeStyle" },
+            "table_cell": { "$ref": "#/$defs/typeStyle" },
+            "diagram_node_title": { "$ref": "#/$defs/typeStyle" },
+            "diagram_node_body": { "$ref": "#/$defs/typeStyle" },
+            "footnote_source": { "$ref": "#/$defs/typeStyle" },
+            "slide_number": { "$ref": "#/$defs/typeStyle" }
+          }
+        },
+        "extracted_fonts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["font_name", "char_count"],
+            "properties": {
+              "font_name": { "type": "string" },
+              "family": { "type": "string" },
+              "char_count": { "type": "integer", "minimum": 0 },
+              "page_count": { "type": "integer", "minimum": 0 },
+              "median_size_pt": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "grid_and_margins": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "columns",
+        "margin_left",
+        "margin_right",
+        "margin_top",
+        "margin_bottom",
+        "header_zone",
+        "content_zone",
+        "footer_zone",
+        "column_gutter",
+        "row_gutter",
+        "column_presets"
+      ],
+      "properties": {
+        "columns": { "type": "integer", "const": 12 },
+        "margin_left": { "$ref": "#/$defs/dimensionMeasure" },
+        "margin_right": { "$ref": "#/$defs/dimensionMeasure" },
+        "margin_top": { "$ref": "#/$defs/dimensionMeasure" },
+        "margin_bottom": { "$ref": "#/$defs/dimensionMeasure" },
+        "header_zone": { "$ref": "#/$defs/zoneBox" },
+        "content_zone": { "$ref": "#/$defs/zoneBox" },
+        "footer_zone": { "$ref": "#/$defs/zoneBox" },
+        "column_gutter": { "$ref": "#/$defs/dimensionMeasure" },
+        "row_gutter": { "$ref": "#/$defs/dimensionMeasure" },
+        "column_presets": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/columnPreset" },
+          "required": [
+            "1_col",
+            "2_col_equal",
+            "2_col_35_65",
+            "2_col_65_35",
+            "3_col",
+            "4_col"
+          ],
+          "properties": {
+            "1_col": { "$ref": "#/$defs/columnPreset" },
+            "2_col_equal": { "$ref": "#/$defs/columnPreset" },
+            "2_col_35_65": { "$ref": "#/$defs/columnPreset" },
+            "2_col_65_35": { "$ref": "#/$defs/columnPreset" },
+            "3_col": { "$ref": "#/$defs/columnPreset" },
+            "4_col": { "$ref": "#/$defs/columnPreset" }
+          }
+        },
+        "observed_x_clusters_ratio": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["x_ratio", "count"],
+            "properties": {
+              "x_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+              "x_in": { "type": "number", "minimum": 0 },
+              "count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "strokes_and_rules": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "header_divider",
+        "footer_divider",
+        "axis_line",
+        "gridline",
+        "table_header_border",
+        "table_row_border",
+        "callout_border",
+        "connector_line",
+        "waterfall_connector",
+        "drop_shadow_allowed",
+        "decorative_gradient_allowed"
+      ],
+      "properties": {
+        "header_divider": { "$ref": "#/$defs/strokeSpec" },
+        "footer_divider": { "$ref": "#/$defs/strokeSpec" },
+        "axis_line": { "$ref": "#/$defs/strokeSpec" },
+        "gridline": { "$ref": "#/$defs/strokeSpec" },
+        "table_header_border": { "$ref": "#/$defs/strokeSpec" },
+        "table_row_border": { "$ref": "#/$defs/strokeSpec" },
+        "callout_border": { "$ref": "#/$defs/strokeSpec" },
+        "connector_line": { "$ref": "#/$defs/strokeSpec" },
+        "waterfall_connector": { "$ref": "#/$defs/strokeSpec" },
+        "accent_bar_thickness_pt": { "type": "number", "exclusiveMinimum": 0 },
+        "drop_shadow_allowed": { "const": false },
+        "decorative_gradient_allowed": { "const": false },
+        "extracted_linewidths_pt": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["width_pt", "count"],
+            "properties": {
+              "width_pt": { "type": "number", "minimum": 0 },
+              "count": { "type": "integer", "minimum": 1 }
+            }
+          }
+        }
+      }
+    },
+    "chart_rules": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "show_chart_border",
+        "show_vertical_gridlines",
+        "show_horizontal_gridlines",
+        "direct_data_labels",
+        "legend_position",
+        "gap_width_pct",
+        "line_stroke_pt",
+        "cagr_arrow",
+        "waterfall",
+        "marimekko",
+        "scatter_quadrant",
+        "supported_types"
+      ],
+      "properties": {
+        "show_chart_border": { "type": "boolean" },
+        "show_vertical_gridlines": { "type": "boolean" },
+        "show_horizontal_gridlines": { "type": "boolean" },
+        "show_value_axis_when_direct_labeled": { "type": "boolean" },
+        "direct_data_labels": { "type": "boolean" },
+        "legend_position": { "type": "string" },
+        "gap_width_pct": { "type": "number", "minimum": 0, "maximum": 500 },
+        "overlap_pct": { "type": "number", "minimum": -100, "maximum": 100 },
+        "line_stroke_pt": { "type": "number", "exclusiveMinimum": 0 },
+        "marker_size_pt": { "type": "number", "minimum": 0 },
+        "cagr_arrow": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "stroke_pt",
+            "color",
+            "badge_fill",
+            "badge_border",
+            "badge_text_color",
+            "badge_font_pt",
+            "badge_height_in"
+          ],
+          "properties": {
+            "stroke_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "color": { "$ref": "#/$defs/hexColor" },
+            "badge_fill": { "$ref": "#/$defs/hexColor" },
+            "badge_border": { "$ref": "#/$defs/hexColor" },
+            "badge_text_color": { "$ref": "#/$defs/hexColor" },
+            "badge_font_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "badge_height_in": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "waterfall": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "bar_gap_ratio",
+            "connector_style",
+            "connector_width_pt",
+            "connector_color",
+            "zero_axis_width_pt",
+            "signed_labels"
+          ],
+          "properties": {
+            "bar_gap_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+            "connector_style": { "type": "string", "enum": ["solid", "dashed", "dotted"] },
+            "connector_width_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "connector_color": { "$ref": "#/$defs/hexColor" },
+            "zero_axis_width_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "signed_labels": { "type": "boolean" }
+          }
+        },
+        "marimekko": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "column_gap_pt",
+            "min_segment_label_height_pt",
+            "border_width_pt",
+            "border_color",
+            "show_top_totals"
+          ],
+          "properties": {
+            "column_gap_pt": { "type": "number", "minimum": 0 },
+            "min_segment_label_height_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "border_width_pt": { "type": "number", "minimum": 0 },
+            "border_color": { "$ref": "#/$defs/hexColor" },
+            "show_top_totals": { "type": "boolean" }
+          }
+        },
+        "scatter_quadrant": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "median_line_style",
+            "median_line_width_pt",
+            "median_line_color",
+            "min_bubble_pt",
+            "max_bubble_pt"
+          ],
+          "properties": {
+            "median_line_style": { "type": "string", "enum": ["solid", "dashed", "dotted"] },
+            "median_line_width_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "median_line_color": { "$ref": "#/$defs/hexColor" },
+            "min_bubble_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "max_bubble_pt": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "supported_types": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "diagram_rules": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "process_chevrons",
+        "issue_tree",
+        "matrix_2x2",
+        "layered_stack",
+        "transformation_shift",
+        "gantt_roadmap"
+      ],
+      "properties": {
+        "process_chevrons": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["max_steps", "chevron_tip_ratio", "step_gap_in", "header_height_in", "enabler_bar_height_in"],
+          "properties": {
+            "max_steps": { "type": "integer", "minimum": 2 },
+            "chevron_tip_ratio": { "type": "number", "minimum": 0.05, "maximum": 0.5 },
+            "step_gap_in": { "type": "number", "minimum": 0 },
+            "header_height_in": { "type": "number", "exclusiveMinimum": 0 },
+            "enabler_bar_height_in": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "issue_tree": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["max_depth", "connector_style", "connector_width_pt", "connector_color", "column_gap_in", "row_gap_in"],
+          "properties": {
+            "max_depth": { "type": "integer", "minimum": 2 },
+            "connector_style": { "type": "string", "enum": ["elbow", "orthogonal", "straight"] },
+            "connector_width_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "connector_color": { "$ref": "#/$defs/hexColor" },
+            "column_gap_in": { "type": "number", "minimum": 0 },
+            "row_gap_in": { "type": "number", "minimum": 0 },
+            "node_border_width_pt": { "type": "number", "minimum": 0 }
+          }
+        },
+        "matrix_2x2": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["axis_stroke_pt", "axis_color", "quadrant_gap_in", "quadrant_padding_in"],
+          "properties": {
+            "axis_stroke_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "axis_color": { "$ref": "#/$defs/hexColor" },
+            "quadrant_gap_in": { "type": "number", "minimum": 0 },
+            "quadrant_padding_in": { "type": "number", "minimum": 0 }
+          }
+        },
+        "layered_stack": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["layer_gap_in", "layer_padding_in", "capability_gap_in", "governance_rail_width_in"],
+          "properties": {
+            "layer_gap_in": { "type": "number", "minimum": 0 },
+            "layer_padding_in": { "type": "number", "minimum": 0 },
+            "capability_gap_in": { "type": "number", "minimum": 0 },
+            "governance_rail_width_in": { "type": "number", "minimum": 0 }
+          }
+        },
+        "transformation_shift": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["left_col_ratio", "arrow_col_ratio", "right_col_ratio", "row_gap_in", "arrow_color"],
+          "properties": {
+            "left_col_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "arrow_col_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "right_col_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "row_gap_in": { "type": "number", "minimum": 0 },
+            "arrow_color": { "$ref": "#/$defs/hexColor" }
+          }
+        },
+        "gantt_roadmap": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["label_col_ratio", "header_height_in", "row_height_in", "bar_height_ratio", "milestone_size_in", "gridline_color"],
+          "properties": {
+            "label_col_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "header_height_in": { "type": "number", "exclusiveMinimum": 0 },
+            "row_height_in": { "type": "number", "exclusiveMinimum": 0 },
+            "bar_height_ratio": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "milestone_size_in": { "type": "number", "exclusiveMinimum": 0 },
+            "gridline_color": { "$ref": "#/$defs/hexColor" }
+          }
+        }
+      }
+    },
+    "table_rules": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "vertical_borders",
+        "horizontal_row_borders",
+        "header_style",
+        "header_fill",
+        "header_text_color",
+        "header_bottom_rule_pt",
+        "row_border_pt",
+        "row_border_color",
+        "zebra_striping",
+        "zebra_fill",
+        "cell_padding_x_in",
+        "cell_padding_y_in",
+        "numeric_alignment",
+        "text_alignment",
+        "harvey_balls"
+      ],
+      "properties": {
+        "vertical_borders": { "type": "boolean" },
+        "horizontal_row_borders": { "type": "boolean" },
+        "header_style": {
+          "type": "string",
+          "enum": ["dark_navy_fill", "white_bottom_rule"]
+        },
+        "header_fill": { "$ref": "#/$defs/hexColor" },
+        "header_text_color": { "$ref": "#/$defs/hexColor" },
+        "header_bottom_rule_pt": { "type": "number", "minimum": 0 },
+        "row_border_pt": { "type": "number", "minimum": 0 },
+        "row_border_color": { "$ref": "#/$defs/hexColor" },
+        "zebra_striping": { "type": "boolean" },
+        "zebra_fill": { "$ref": "#/$defs/hexColor" },
+        "cell_padding_x_in": { "type": "number", "minimum": 0 },
+        "cell_padding_y_in": { "type": "number", "minimum": 0 },
+        "numeric_alignment": { "type": "string", "enum": ["right", "center"] },
+        "text_alignment": { "type": "string", "enum": ["left", "center"] },
+        "harvey_balls": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": [
+            "diameter_in",
+            "stroke_pt",
+            "fill_color",
+            "empty_color",
+            "stroke_color",
+            "supported_values"
+          ],
+          "properties": {
+            "diameter_in": { "type": "number", "exclusiveMinimum": 0 },
+            "stroke_pt": { "type": "number", "exclusiveMinimum": 0 },
+            "fill_color": { "$ref": "#/$defs/hexColor" },
+            "empty_color": { "$ref": "#/$defs/hexColor" },
+            "stroke_color": { "$ref": "#/$defs/hexColor" },
+            "supported_values": {
+              "type": "array",
+              "items": { "type": "integer", "enum": [0, 25, 50, 75, 100] }
+            }
+          }
+        }
+      }
+    },
+    "archetypes": {
+      "type": "object",
+      "additionalProperties": { "$ref": "#/$defs/archetypeSpec" },
+      "required": [
+        "cover_dark",
+        "cover_light",
+        "section_divider",
+        "executive_summary",
+        "multi_column",
+        "kpi_metric_callouts",
+        "chart_exhibit",
+        "diagram_process_chevrons",
+        "diagram_issue_tree",
+        "diagram_matrix_2x2",
+        "diagram_layered_stack",
+        "diagram_transformation_shift",
+        "diagram_gantt_roadmap",
+        "comparison_table",
+        "diagram_porters_five_forces",
+        "diagram_matrix_3x3",
+        "diagram_tam_sam_som",
+        "diagram_funnel",
+        "diagram_swot_tows",
+        "diagram_business_model_canvas",
+        "diagram_fishbone",
+        "diagram_hub_and_spoke"
+      ],
+      "properties": {
+        "cover_dark": { "$ref": "#/$defs/archetypeSpec" },
+        "cover_light": { "$ref": "#/$defs/archetypeSpec" },
+        "section_divider": { "$ref": "#/$defs/archetypeSpec" },
+        "executive_summary": { "$ref": "#/$defs/archetypeSpec" },
+        "multi_column": { "$ref": "#/$defs/archetypeSpec" },
+        "kpi_metric_callouts": { "$ref": "#/$defs/archetypeSpec" },
+        "chart_exhibit": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_process_chevrons": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_issue_tree": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_matrix_2x2": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_layered_stack": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_transformation_shift": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_gantt_roadmap": { "$ref": "#/$defs/archetypeSpec" },
+        "comparison_table": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_porters_five_forces": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_matrix_3x3": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_tam_sam_som": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_funnel": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_swot_tows": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_business_model_canvas": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_fishbone": { "$ref": "#/$defs/archetypeSpec" },
+        "diagram_hub_and_spoke": { "$ref": "#/$defs/archetypeSpec" }
+      }
+    }
+  }
+}

@@ -1,0 +1,19 @@
+# Workspace and temporary artifacts
+workspace/
+
+# Python bytecode and caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+
+# OS metadata
+.DS_Store
+Thumbs.db
