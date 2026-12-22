@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import json
+import re
+import xml.etree.ElementTree as ET
+import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -11,6 +14,7 @@ from pptx import Presentation
 
 from .ir import (
     DeckIR,
+    ImageIR,
     LineIR,
     NativePptxChartIR,
     Rect,
@@ -19,14 +23,29 @@ from .ir import (
     TableIR,
 )
 
+PLACEHOLDER_RE = re.compile(r"\b(?:lorem ipsum|tbd|todo:|placeholder)\b|\[insert\b", re.IGNORECASE)
+GENERIC_TOPIC_TITLES = {
+    "overview",
+    "market overview",
+    "executive summary",
+    "introduction",
+    "background",
+    "agenda",
+    "summary",
+    "next steps",
+    "conclusion",
+    "financials",
+}
+
 
 @dataclass
 class ValidationReport:
-    """Structured geometry and output validation result."""
+    """Structured geometry, math, OOXML, and content validation result."""
 
     passed: bool = True
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    advisories: list[str] = field(default_factory=list)
     stats: dict[str, Any] = field(default_factory=dict)
 
     def add_error(self, msg: str) -> None:
@@ -35,6 +54,9 @@ class ValidationReport:
 
     def add_warning(self, msg: str) -> None:
         self.warnings.append(msg)
+
+    def add_advisory(self, msg: str) -> None:
+        self.advisories.append(msg)
 
 
 def _check_rect_in_bounds(
@@ -254,6 +276,144 @@ def validate_gslides_cli_file(cli_path: Path, report: ValidationReport) -> None:
     report.stats["gslides_cli_commands"] = len(ops)
 
 
+def _validate_content_and_math(
+    slide: SlideIR,
+    density_mode: str,
+    report: ValidationReport,
+) -> None:
+    """Check placeholder leaks, waterfall math reconciliation, and word-budget advisories."""
+    sid = f"Slide {slide.index} ({slide.id})"
+
+    # 1. Placeholder leak check across rendered shapes & tables
+    for elem in slide.elements:
+        if isinstance(elem, ImageIR):
+            _check_rect_in_bounds(f"{sid} {elem.id}", elem.rect, 960.0, 540.0, report)
+            continue
+        if isinstance(elem, ShapeIR):
+            full_text = " ".join(r.text for p in elem.paragraphs for r in p.runs if r.text)
+            if full_text and PLACEHOLDER_RE.search(full_text):
+                report.add_error(f"{sid} {elem.id}: placeholder text detected ('{full_text[:60]}')")
+            if density_mode == "speaker_led" and elem.role == "text":
+                for p in elem.paragraphs:
+                    ptxt = "".join(r.text for r in p.runs).strip()
+                    if ptxt.startswith("\u2022") and len(ptxt.split()) > 24:
+                        report.add_advisory(
+                            f"{sid} {elem.id}: speaker_led bullet has {len(ptxt.split())} words (target <= 24)"
+                        )
+
+    # 2. Action-title word budget & generic topic-label advisory
+    action_title = str(slide.meta.get("action_title") or "").strip()
+    if action_title and slide.archetype not in ("cover_dark", "cover_light", "section_divider", "closing_cta"):
+        words = action_title.split()
+        if len(words) > 16:
+            report.add_advisory(f"{sid}: action_title has {len(words)} words (recommended <= 15)")
+        if action_title.lower().rstrip(".:") in GENERIC_TOPIC_TITLES:
+            report.add_advisory(
+                f"{sid}: action_title '{action_title}' reads as a topic label rather than an insight sentence"
+            )
+
+    # 3. Waterfall math reconciliation (if raw_spec contains a waterfall chart)
+    raw_spec = slide.meta.get("raw_spec") if isinstance(slide.meta.get("raw_spec"), dict) else {}
+    content = raw_spec.get("content") if isinstance(raw_spec.get("content"), dict) else raw_spec
+    chart = content.get("chart") if isinstance(content.get("chart"), dict) else None
+    if chart and str(chart.get("type", "")).strip().lower() == "waterfall":
+        steps = chart.get("steps") or []
+        if len(steps) >= 2:
+            running = float(steps[0].get("value", 0.0))
+            for st_idx, step in enumerate(steps[1:], start=1):
+                stype = str(step.get("type", "delta")).strip().lower()
+                val = float(step.get("value", 0.0))
+                if stype == "delta":
+                    running += val
+                elif stype in ("total", "subtotal"):
+                    tol = max(0.25, 0.02 * max(abs(running), abs(val)))
+                    if abs(running - val) > tol:
+                        report.add_error(
+                            f"{sid} waterfall step[{st_idx}] '{step.get('label', '')}': "
+                            f"expected {running:.2f} from prior steps, got {val:.2f}"
+                        )
+                    running = val
+
+
+def _validate_ooxml_package(pptx_path: Path, report: ValidationReport) -> None:
+    """Verify OOXML zip structure and well-formed XML across slides, presentation, and charts."""
+    try:
+        with zipfile.ZipFile(pptx_path, "r") as zf:
+            names = set(zf.namelist())
+            if "ppt/presentation.xml" not in names:
+                report.add_error("OOXML: missing ppt/presentation.xml")
+                return
+            checked = 0
+            for name in sorted(names):
+                if name.startswith(("ppt/presentation.xml", "ppt/slides/slide", "ppt/charts/chart")) and name.endswith(".xml"):
+                    try:
+                        ET.fromstring(zf.read(name))
+                        checked += 1
+                    except ET.ParseError as exc:
+                        report.add_error(f"OOXML: malformed XML in {name}: {exc}")
+            report.stats["ooxml_xml_parts_checked"] = checked
+    except zipfile.BadZipFile as exc:
+        report.add_error(f"OOXML: corrupt zip archive: {exc}")
+
+
+def write_repair_packet(
+    report: ValidationReport,
+    deck: DeckIR,
+    out_path: str | Path,
+    *,
+    preview_dir: Path | None = None,
+) -> Path:
+    """Emit a structured repair_packet.json mapping issues to slide IDs and preview images."""
+    slide_issues: dict[str, dict[str, Any]] = {}
+    slide_re = re.compile(r"Slide (\d+) \(([^)]+)\)")
+
+    def _bucket(severity: str, msg: str) -> None:
+        m = slide_re.search(msg)
+        if m:
+            sidx = int(m.group(1))
+            sid = m.group(2)
+        else:
+            sidx = 0
+            sid = "deck"
+        entry = slide_issues.setdefault(
+            sid,
+            {
+                "slide_index": sidx,
+                "slide_id": sid,
+                "preview_png": str((preview_dir / f"slide_{sidx:02d}.png").resolve())
+                if preview_dir and sidx > 0
+                else None,
+                "errors": [],
+                "warnings": [],
+                "advisories": [],
+            },
+        )
+        entry[severity].append(msg)
+
+    for e in report.errors:
+        _bucket("errors", e)
+    for w in report.warnings:
+        _bucket("warnings", w)
+    for a in report.advisories:
+        _bucket("advisories", a)
+
+    packet = {
+        "passed": report.passed,
+        "title": deck.title,
+        "density_mode": deck.tokens.density_mode,
+        "surface_mode": deck.tokens.surface_mode,
+        "error_count": len(report.errors),
+        "warning_count": len(report.warnings),
+        "advisory_count": len(report.advisories),
+        "stats": report.stats,
+        "items": sorted(slide_issues.values(), key=lambda x: x["slide_index"]),
+    }
+    out = Path(out_path)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(packet, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return out
+
+
 def validate_deck(
     deck: DeckIR,
     *,
@@ -261,7 +421,7 @@ def validate_deck(
     gslides_rest_path: Path | None = None,
     gslides_cli_path: Path | None = None,
 ) -> ValidationReport:
-    """Run full IR + serialized output validation for PowerPoint and Google Slides."""
+    """Run full IR, math, OOXML, and serialized output validation for PowerPoint and Google Slides."""
     report = ValidationReport()
     report.stats["slides"] = len(deck.slides)
     report.stats["pptx_canvas_pt"] = f"{deck.width_pt:.0f}x{deck.height_pt:.0f}"
@@ -269,9 +429,27 @@ def validate_deck(
 
     for slide in deck.slides:
         _validate_slide_ir(slide, deck.width_pt, deck.height_pt, report)
+        _validate_content_and_math(slide, deck.tokens.density_mode, report)
+
+    # Layout variety check: flag 3+ consecutive content slides using the exact same archetype
+    content_slides = [
+        s for s in deck.slides if s.archetype not in ("cover_dark", "cover_light", "section_divider", "closing_cta")
+    ]
+    run_len = 1
+    for i in range(1, len(content_slides)):
+        if content_slides[i].archetype == content_slides[i - 1].archetype:
+            run_len += 1
+            if run_len == 3:
+                report.add_advisory(
+                    f"Slide {content_slides[i].index} ({content_slides[i].id}): "
+                    f"3 consecutive slides use '{content_slides[i].archetype}'; vary layouts to avoid visual monotony"
+                )
+        else:
+            run_len = 1
 
     if pptx_path is not None and pptx_path.is_file():
         validate_pptx_file(pptx_path, len(deck.slides), deck.width_pt, deck.height_pt, report)
+        _validate_ooxml_package(pptx_path, report)
 
     if gslides_rest_path is not None and gslides_rest_path.is_file():
         validate_gslides_rest_file(gslides_rest_path, len(deck.slides), report)

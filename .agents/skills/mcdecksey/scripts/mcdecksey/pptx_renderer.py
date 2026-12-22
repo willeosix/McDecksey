@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Any
 
 from pptx import Presentation
 from pptx.chart.data import CategoryChartData
@@ -17,6 +18,7 @@ from pptx.util import Pt
 
 from .ir import (
     DeckIR,
+    ImageIR,
     LineIR,
     NativePptxChartIR,
     Paragraph,
@@ -503,6 +505,56 @@ def _render_native_chart(slide, elem: NativePptxChartIR, deck: DeckIR) -> None:
             _render_line(slide, ov)
 
 
+def _render_image(slide: Any, elem: ImageIR, tokens: Any) -> None:
+    """Render an ImageIR with aspect-ratio-preserving fit, or a clean frame if local file is unavailable."""
+    r = elem.rect
+    p = Path(elem.path) if elem.path else None
+    if p is not None and p.is_file():
+        left, top, width, height = r.x, r.y, r.w, r.h
+        try:
+            from PIL import Image as PILImage
+
+            with PILImage.open(p) as im:
+                iw, ih = im.size
+            if iw > 0 and ih > 0 and elem.fit == "contain":
+                scale = min(r.w / iw, r.h / ih)
+                width = iw * scale
+                height = ih * scale
+                left = r.x + (r.w - width) / 2.0
+                top = r.y + (r.h - height) / 2.0
+        except Exception:
+            pass
+        pic = slide.shapes.add_picture(str(p), Pt(left), Pt(top), width=Pt(width), height=Pt(height))
+        if elem.border_color and elem.border_width > 0:
+            pic.line.color.rgb = _rgb(elem.border_color)
+            pic.line.width = Pt(elem.border_width)
+        return
+
+    # Clean consulting placeholder card when only a remote URL or missing path is provided
+    label = elem.alt_text or (elem.url or elem.path or "Image Placeholder")
+    ph = ShapeIR(
+        id=f"{elem.id}_ph",
+        kind="round_rect",
+        rect=r,
+        fill=tokens.surface_subtle,
+        stroke=elem.border_color or tokens.card_border,
+        stroke_width=elem.border_width or 0.75,
+        paragraphs=[
+            Paragraph.simple(
+                label,
+                font_family=tokens.body_font,
+                font_size=9.0,
+                italic=True,
+                color=tokens.text_muted,
+                align="center",
+                space_after=0.0,
+            )
+        ],
+        valign="middle",
+    )
+    _render_shape(slide, ph)
+
+
 def render_pptx(deck: DeckIR, out_path: str | Path) -> Path:
     """Render DeckIR to a native editable .pptx file."""
     prs = Presentation()
@@ -526,6 +578,8 @@ def render_pptx(deck: DeckIR, out_path: str | Path) -> Path:
                 _render_table(slide, elem)
             elif isinstance(elem, NativePptxChartIR):
                 _render_native_chart(slide, elem, deck)
+            elif isinstance(elem, ImageIR):
+                _render_image(slide, elem, deck.tokens)
 
         if slide_ir.notes:
             slide.notes_slide.notes_text_frame.text = slide_ir.notes

@@ -33,7 +33,19 @@ Use this matrix before building `deck_spec.json` to map the user's raw data, not
 | Legacy-to-target operating model or strategic shift | `diagram_transformation_shift` | `multi_column` |
 | Multi-quarter execution plan with owners and milestones | `diagram_gantt_roadmap` | `diagram_process_chevrons` |
 
-## 3. On-demand custom diagram protocol
+## 3. Cross-domain university research & student use-case mapping
+
+McDecksey adapts to any academic major or student deliverable. When a user provides a full research paper, report, PDF, or rough notes, extract the core argument and evidence first, then map sections using this table:
+
+| Student use case or academic domain | Typical content in research doc | Recommended archetypes & charts |
+| :--- | :--- | :--- |
+| **Application / Startup Pitch Deck** | Problem, user pain, app screens, pricing, traction, team, roadmap | `cover_dark`, `executive_summary`, `product_showcase`, `diagram_tam_sam_som`, `pricing_tiers`, `logo_traction_wall`, `team_grid`, `closing_cta` |
+| **STEM / Engineering / Computer Science** | System architecture, experimental benchmarks, latency/accuracy trade-offs, methodology pipeline | `diagram_layered_stack`, `diagram_process_chevrons`, `chart_exhibit` (`clustered_column` / `line` / `scatter_quadrant`), `comparison_table`, `kpi_metric_callouts` |
+| **Social Sciences / Policy / Law / Economics** | Literature synthesis, root-cause factors, stakeholder map, policy trade-off matrix, survey breakdown | `diagram_fishbone`, `diagram_hub_and_spoke`, `diagram_matrix_2x2` or `diagram_matrix_3x3`, `chart_exhibit` (`100_stacked_column` / `horizontal_bar`), `quote_pullout` |
+| **Group Assignments & Seminar Defenses** | Research question, literature gap, methodology steps, key findings, limitations & next steps | `executive_summary`, `diagram_issue_tree`, `diagram_process_chevrons`, `chart_exhibit`, `comparison_table`, `closing_cta` |
+| **Student Organization / Club Analysis** | Org structure, member funnel/retention, SWOT/TOWS, event roadmap, budget bridge | `diagram_hub_and_spoke`, `diagram_funnel`, `diagram_swot_tows`, `diagram_gantt_roadmap`, `chart_exhibit` (`waterfall`) |
+
+## 4. On-demand custom diagram protocol
 
 If the user requests a framework or diagram that is not in the 22 built-in archetypes (for example: Ansoff Matrix, Value Chain, Kano Model, Blue Ocean Strategy Canvas, Kotter 8-Step, BCG Growth-Share Matrix, or Swimlane Architecture):
 

@@ -219,7 +219,25 @@ class NativePptxChartIR:
     z_index: int = 15
 
 
-SlideElement = ShapeIR | LineIR | TableIR | NativePptxChartIR
+@dataclass
+class ImageIR:
+    """Embedded raster image (logo, photo, or product mockup) with aspect-ratio fit."""
+
+    id: str
+    rect: Rect
+    path: str | None = None  # Local filesystem path for .pptx embedding
+    url: str | None = None  # Public HTTPS URL for Google Slides createImage / add-image
+    fit: str = "contain"  # contain | cover | stretch
+    alt_text: str = ""
+    border_color: str | None = None
+    border_width: float = 0.0
+    role: str = "image"
+    group: str = ""
+    z_index: int = 16
+    allow_overlap: bool = False
+
+
+SlideElement = ShapeIR | LineIR | TableIR | NativePptxChartIR | ImageIR
 
 
 @dataclass

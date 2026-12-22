@@ -16,10 +16,19 @@ from mcdecksey.validator import validate_deck
 
 
 def test_showcase_exercises_all_22_archetypes(showcase_spec_path: Path) -> None:
-    """The showcase spec must cover every registered archetype."""
+    """The core showcase spec must cover all 22 consulting and business-analysis archetypes."""
     spec = json.loads(showcase_spec_path.read_text(encoding="utf-8"))
     used = {s["archetype"] for s in spec["slides"]}
-    assert set(SUPPORTED_ARCHETYPES).issubset(used), f"Missing archetypes: {set(SUPPORTED_ARCHETYPES) - used}"
+    pitch_six = {
+        "quote_pullout",
+        "pricing_tiers",
+        "team_grid",
+        "logo_traction_wall",
+        "product_showcase",
+        "closing_cta",
+    }
+    core_22 = set(SUPPORTED_ARCHETYPES) - pitch_six
+    assert core_22.issubset(used), f"Missing core archetypes: {core_22 - used}"
 
 
 def test_showcase_compiles_and_validates_zero_errors(

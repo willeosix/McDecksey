@@ -1,0 +1,14 @@
+{
+  "profile_id": "mckinsey",
+  "label": "McKinsey-Inspired Reference Profile (V1 Default)",
+  "description": "Deep navy anchor, serif display headlines (Georgia/Bower), crisp 0.75pt header divider, focal-vs-muted exhibit discipline, and open hairline grids.",
+  "tokens_file": "../style_tokens.json",
+  "default_palette": "mckinsey_classic",
+  "default_surface": "crisp",
+  "default_density": "reading_first",
+  "layout_guidance": {
+    "title_style": "Action title (complete insight sentence, <= 15 words)",
+    "cover_style": "cover_dark with left vertical accent bar",
+    "exhibit_style": "8+4 chart + right insight column, direct data labels, zero vertical gridlines"
+  }
+}

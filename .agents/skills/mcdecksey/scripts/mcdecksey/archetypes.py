@@ -2,9 +2,11 @@
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 from .charts import build_chart_elements
+from .data_loader import hydrate_chart_data_ref, hydrate_table_data_ref
 from .diagrams import (
     build_business_model_canvas,
     build_fishbone,
@@ -33,6 +35,15 @@ from .ir import (
     estimate_text_width_pt,
     fit_font_size,
 )
+from .pitch_archetypes import (
+    _make_image_ir,
+    build_closing_cta,
+    build_logo_traction_wall,
+    build_pricing_tiers,
+    build_product_showcase,
+    build_quote_pullout,
+    build_team_grid,
+)
 from .tables import build_table_elements
 from .tokens import DesignTokens, blend_hex
 
@@ -59,6 +70,12 @@ SUPPORTED_ARCHETYPES = (
     "diagram_fishbone",
     "diagram_hub_and_spoke",
     "comparison_table",
+    "quote_pullout",
+    "pricing_tiers",
+    "team_grid",
+    "logo_traction_wall",
+    "product_showcase",
+    "closing_cta",
 )
 
 
@@ -2088,7 +2105,12 @@ def _build_chart_exhibit(
 # ---------------------------------------------------------------------------
 
 
-def compile_deck_ir(spec: dict[str, Any], tokens: DesignTokens) -> DeckIR:
+def compile_deck_ir(
+    spec: dict[str, Any],
+    tokens: DesignTokens,
+    *,
+    base_dir: Path | None = None,
+) -> DeckIR:
     """Compile a deck_spec.json dictionary into a complete DeckIR."""
     meta = spec.get("meta") if isinstance(spec.get("meta"), dict) else {}
     grid = Grid12(tokens)
@@ -2114,14 +2136,25 @@ def compile_deck_ir(spec: dict[str, Any], tokens: DesignTokens) -> DeckIR:
             archetype=archetype,
             background=tokens.bg_light,
             notes=str(sspec.get("notes") or ""),
-            meta={"action_title": sspec.get("action_title", "")},
+            meta={
+                "action_title": sspec.get("action_title", ""),
+                "raw_spec": sspec,
+            },
         )
         content = _get_content(sspec)
 
         if archetype == "cover_dark":
             _build_cover(slide, sspec, meta, grid, tokens, dark=True)
+            if meta.get("logo"):
+                slide.add(_make_image_ir(f"{sid}_logo", Rect(grid.w - grid.margin_right - 96.0, 28.0, 96.0, 28.0), meta["logo"], z_index=24))
         elif archetype == "cover_light":
             _build_cover(slide, sspec, meta, grid, tokens, dark=False)
+            if meta.get("logo"):
+                slide.add(_make_image_ir(f"{sid}_logo", Rect(grid.w - grid.margin_right - 96.0, 28.0, 96.0, 28.0), meta["logo"], z_index=24))
+        elif archetype == "closing_cta":
+            build_closing_cta(slide, sspec, meta, grid, tokens)
+            if meta.get("logo"):
+                slide.add(_make_image_ir(f"{sid}_logo", Rect(grid.w - grid.margin_right - 96.0, 28.0, 96.0, 28.0), meta["logo"], z_index=24))
         elif archetype == "section_divider":
             sec_title = str(content.get("section_title") or content.get("title") or sspec.get("action_title") or "").strip()
             for si, sec in enumerate(sections):
@@ -2149,6 +2182,9 @@ def compile_deck_ir(spec: dict[str, Any], tokens: DesignTokens) -> DeckIR:
             elif archetype == "kpi_metric_callouts":
                 _build_kpi_callouts(slide, area, content, grid, tokens)
             elif archetype == "chart_exhibit":
+                if isinstance(content.get("chart"), dict) and "data_ref" in content["chart"]:
+                    content = dict(content)
+                    content["chart"] = hydrate_chart_data_ref(content["chart"], base_dir=base_dir)
                 _build_chart_exhibit(slide, area, content, grid, tokens)
             elif archetype == "diagram_process_chevrons":
                 slide.extend(build_process_chevrons(sid, area, content, tokens))
@@ -2179,7 +2215,19 @@ def compile_deck_ir(spec: dict[str, Any], tokens: DesignTokens) -> DeckIR:
             elif archetype == "diagram_hub_and_spoke":
                 slide.extend(build_hub_and_spoke(sid, area, content, tokens))
             elif archetype == "comparison_table":
+                if "data_ref" in content:
+                    content = hydrate_table_data_ref(content, base_dir=base_dir)
                 slide.extend(build_table_elements(sid, area, content, tokens))
+            elif archetype == "quote_pullout":
+                build_quote_pullout(slide, area, content, tokens)
+            elif archetype == "pricing_tiers":
+                build_pricing_tiers(slide, area, content, tokens)
+            elif archetype == "team_grid":
+                build_team_grid(slide, area, content, tokens)
+            elif archetype == "logo_traction_wall":
+                build_logo_traction_wall(slide, area, content, tokens)
+            elif archetype == "product_showcase":
+                build_product_showcase(slide, area, content, tokens)
             else:
                 raise ValueError(
                     f"Slide {idx} ({sid}): unknown archetype '{archetype}'. "

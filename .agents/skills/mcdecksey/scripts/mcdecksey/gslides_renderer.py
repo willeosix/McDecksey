@@ -9,6 +9,7 @@ from typing import Any
 
 from .ir import (
     DeckIR,
+    ImageIR,
     LineIR,
     NativePptxChartIR,
     Paragraph,
@@ -519,7 +520,65 @@ def _unique_id(base: str, used: set[str]) -> str:
         i += 1
 
 
-def build_gslides_rest_payload(deck: DeckIR) -> dict[str, Any]:
+def _rest_image_requests(
+    page_id: str,
+    elem: ImageIR,
+    sx: float,
+    sy: float,
+    fs: float,
+    used_ids: set[str],
+    tokens: Any,
+) -> list[dict[str, Any]]:
+    rect = _clamp_rect(elem.rect, sx, sy)
+    if elem.url and elem.url.strip().lower().startswith(("http://", "https://")):
+        oid = _unique_id(f"img_{elem.id}", used_ids)
+        return [
+            {
+                "createImage": {
+                    "objectId": oid,
+                    "url": elem.url.strip(),
+                    "elementProperties": {
+                        "pageObjectId": page_id,
+                        "size": {
+                            "width": {"magnitude": _r(rect.w), "unit": "PT"},
+                            "height": {"magnitude": _r(rect.h), "unit": "PT"},
+                        },
+                        "transform": {
+                            "scaleX": 1.0,
+                            "scaleY": 1.0,
+                            "translateX": _r(rect.x),
+                            "translateY": _r(rect.y),
+                            "unit": "PT",
+                        },
+                    },
+                }
+            }
+        ]
+    # Fallback framed placeholder for local-only images
+    ph = ShapeIR(
+        id=f"{elem.id}_ph",
+        kind="round_rect",
+        rect=elem.rect,
+        fill=tokens.surface_subtle,
+        stroke=elem.border_color or tokens.card_border,
+        stroke_width=elem.border_width or 0.75,
+        paragraphs=[
+            Paragraph.simple(
+                elem.alt_text or (elem.path or "Image"),
+                font_family=tokens.body_font,
+                font_size=9.0,
+                italic=True,
+                color=tokens.text_muted,
+                align="center",
+                space_after=0.0,
+            )
+        ],
+        valign="middle",
+    )
+    return _rest_shape_requests(page_id, ph, sx, sy, fs, used_ids)
+
+
+def build_gslides_rest_payload(deck: DeckIR, *, delete_default_slide: bool = False) -> dict[str, Any]:
     """Build official Google Slides REST API presentations.batchUpdate JSON payload (720x405 pt)."""
     sx, sy, fs = deck.tokens.gslides_scale()
     requests: list[dict[str, Any]] = []
@@ -560,6 +619,11 @@ def build_gslides_rest_payload(deck: DeckIR) -> dict[str, Any]:
                 requests.extend(_rest_line_requests(page_id, elem, sx, sy, fs, used_ids))
             elif isinstance(elem, TableIR):
                 requests.extend(_rest_table_requests(page_id, elem, sx, sy, fs, used_ids))
+            elif isinstance(elem, ImageIR):
+                requests.extend(_rest_image_requests(page_id, elem, sx, sy, fs, used_ids, deck.tokens))
+
+    if delete_default_slide and deck.slides:
+        requests.append({"deleteObject": {"objectId": "p"}})
 
     return {
         "title": deck.title,
@@ -571,9 +635,14 @@ def build_gslides_rest_payload(deck: DeckIR) -> dict[str, Any]:
     }
 
 
-def render_gslides_rest(deck: DeckIR, out_path: str | Path) -> Path:
+def render_gslides_rest(
+    deck: DeckIR,
+    out_path: str | Path,
+    *,
+    delete_default_slide: bool = False,
+) -> Path:
     """Write Google Slides REST batchUpdate JSON to disk."""
-    payload = build_gslides_rest_payload(deck)
+    payload = build_gslides_rest_payload(deck, delete_default_slide=delete_default_slide)
     out = Path(out_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
@@ -815,6 +884,51 @@ def build_gslides_cli_payload(deck: DeckIR) -> list[dict[str, Any]]:
                         if cell.fill:
                             tcmd["background_color"] = normalize_hex(cell.fill)
                         ops.append(tcmd)
+            elif isinstance(elem, ImageIR):
+                rect = _clamp_rect(elem.rect, sx, sy)
+                if elem.url and elem.url.strip().lower().startswith(("http://", "https://")):
+                    ops.append(
+                        {
+                            "op": "add-image",
+                            "slide": slide_ref,
+                            "url": elem.url.strip(),
+                            "x": rect.x,
+                            "y": rect.y,
+                            "width": rect.w,
+                            "height": rect.h,
+                        }
+                    )
+                else:
+                    ops.append(
+                        {
+                            "op": "add-shape",
+                            "slide": slide_ref,
+                            "shape_type": "ROUND_RECTANGLE",
+                            "x": rect.x,
+                            "y": rect.y,
+                            "width": rect.w,
+                            "height": rect.h,
+                            "background_color": normalize_hex(deck.tokens.surface_subtle),
+                        }
+                    )
+                    lbl = elem.alt_text or (elem.path or "Image")
+                    ops.append(
+                        {
+                            "op": "add-textbox",
+                            "slide": slide_ref,
+                            "text": lbl,
+                            "x": rect.x,
+                            "y": rect.y,
+                            "width": rect.w,
+                            "height": rect.h,
+                            "font_family": deck.tokens.body_font,
+                            "font_size": max(5.5, _r(9.0 * fs)),
+                            "italic": True,
+                            "color": normalize_hex(deck.tokens.text_muted),
+                            "alignment": "CENTER",
+                            "content_alignment": "MIDDLE",
+                        }
+                    )
 
         if slide_ir.notes:
             ops.append({"op": "set-notes", "slide": slide_ref, "text": slide_ir.notes})

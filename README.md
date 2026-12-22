@@ -19,10 +19,11 @@ McDecksey turns raw notes, executive briefs, and financial data into clean, edit
 
 Most AI slide generators either output generic bullet lists or rasterize slides into uneditable images. McDecksey separates **narrative & data** (`deck_spec.json`) from **visual engineering** (design tokens, 12-column grid, vector charts, and dual renderers):
 
-- **Consults before building:** Maps your raw data against a built-in Data-to-Framework matrix and proposes slide archetypes, chart types, and alternatives before compiling. If you ask for a diagram outside the 22 built-in frameworks (such as Ansoff Matrix, Value Chain, or Kano Model), the agent researches visual references and builds it natively in your active theme.
-- **Native PowerPoint and Google Slides parity:** Every slide compiles to `960 x 540 pt` (`13.333" x 7.5"`) PowerPoint `.pptx` and scales uniformly by `0.75x` to Google Slides' native `720 x 405 pt` canvas (supporting both official Slides REST `raw-batch` and `gslides mutate batch` CLI JSON).
-- **Zero-overlap geometry guard (`--validate`):** Checks every shape, table, chart, and text box against canvas boundaries and flags accidental overlaps before output.
-- **18 curated color presets + custom brand blending:** Includes 18 high-contrast presentation palettes (10 from *My Presentation Designer* and 8 popular *Coolors* PowerPoint schemes, plus `mckinsey_classic`), or adapts automatically to any 3-color brand hex set while keeping neutral baseline bars muted so your thesis stands out.
+- **Consults and auditions before building:** Maps your raw data against a built-in Data-to-Framework matrix, optionally renders a side-by-side palette audition sheet (`--audition`), and visually researches any custom diagram outside the 28 built-in archetypes.
+- **Native PowerPoint and Google Slides parity:** Every slide compiles to `960 x 540 pt` (`13.333" x 7.5"`) PowerPoint `.pptx` and scales uniformly by `0.75x` to Google Slides' native `720 x 405 pt` canvas (supporting REST `raw-batch` with `--delete-default-slide` and `gslides mutate batch` CLI JSON).
+- **Automated geometry, math, OOXML, and visual QA:** `--validate` checks bounds, overlaps, waterfall bridge math, placeholder leaks, and OOXML XML integrity, while `--render-preview` exports slide PNGs and stitches a labeled `contact_sheet.png` alongside a structured `repair_packet.json`.
+- **Direct CSV/Excel ingestion & existing `.pptx` support:** Charts and tables can pull live numbers from `.csv` or `.xlsx` via `data_ref`, and `inspect_deck.py` audits existing `.pptx` decks or extracts corporate theme tokens from `.pptx` templates.
+- **18 curated color presets + editorial & density modes:** Includes 18 high-contrast presentation palettes (plus `mckinsey_classic`), custom brand hex overrides, `reading_first` vs. `speaker_led` density modes, and `crisp` vs. `warm_editorial` surfaces.
 - **Bahasa Indonesia ready:** Switch to `--language id` (`meta.language: "id"`) for natural Indonesian executive copy and `Sumber:` citations while keeping consulting frameworks and financial terms in English (`EBITDA`, `CAGR`, `TAM/SAM/SOM`, `Porter's Five Forces`, `SWOT/TOWS`, `Waterfall`, `KPI`, `ROI`).
 - **Executive navigation built in:** Supports docked `KEY TAKEAWAY` strips above the footer on dense analytical slides and a segmented bottom section progress bar so viewers always know where they are in the deck.
 
@@ -61,14 +62,15 @@ flowchart TD
 
 ## Slide Archetypes & Consulting Charts
 
-McDecksey ships with **22 slide archetypes** and **9 native chart types**, covering McKinsey-inspired executive decks and clean corporate business analysis:
+McDecksey ships with **28 slide archetypes** and **9 native chart types**, covering McKinsey-inspired executive decks, clean corporate business analysis, and investor briefings:
 
 | Category | Built-in Archetypes & Charts |
 | :--- | :--- |
-| **Structure & Synthesis** | `cover_dark`, `cover_light`, `section_divider`, `executive_summary` (SCR), `multi_column` (composable 12-grid), `kpi_metric_callouts` |
+| **Structure & Synthesis** | `cover_dark`, `cover_light`, `section_divider`, `executive_summary` (SCR), `multi_column` (composable 12-grid), `kpi_metric_callouts`, `closing_cta` |
 | **Quantitative Charts (`chart_exhibit`)** | `waterfall`, `marimekko`, `scatter_quadrant`, `clustered_column`, `stacked_column`, `100_stacked_column`, `horizontal_bar`, `line` (with forecast shading), `donut` (with center KPI) |
 | **Business Analysis Frameworks** | `diagram_porters_five_forces`, `diagram_matrix_3x3` (GE-McKinsey & Risk Heatmap), `diagram_tam_sam_som`, `diagram_funnel`, `diagram_swot_tows`, `diagram_business_model_canvas`, `diagram_fishbone`, `diagram_hub_and_spoke` (McKinsey 7S / Ecosystem) |
 | **Operations & Execution** | `diagram_process_chevrons`, `diagram_issue_tree`, `diagram_matrix_2x2`, `diagram_layered_stack`, `diagram_transformation_shift` (`From -> To`), `diagram_gantt_roadmap`, `comparison_table` (with native vector Harvey Balls & status pills) |
+| **Executive & Pitch Briefings** | `quote_pullout`, `pricing_tiers`, `team_grid`, `logo_traction_wall`, `product_showcase` (with native `ImageIR` + `meta.logo` support) |
 
 <p align="center">
   <img src="docs/assets/slide_gantt_roadmap.png" alt="Execution Gantt Roadmap Slide" width="76%" />

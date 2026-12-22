@@ -1375,13 +1375,13 @@ def _build_scatter_quadrant(
     x_med = float(spec["x_median"]) if spec.get("x_median") is not None else (xmin + xmax) / 2.0
     y_med = float(spec["y_median"]) if spec.get("y_median") is not None else (ymin + ymax) / 2.0
 
-    y_axis_w = 34.0
-    x_axis_h = 28.0
+    y_axis_w = 8.0
+    x_axis_h = 26.0
     plot = Rect(
         rect.x + y_axis_w,
-        rect.y + 6.0,
+        rect.y + 20.0,
         max(80.0, rect.w - y_axis_w - 8.0),
-        max(80.0, rect.h - x_axis_h - 8.0),
+        max(80.0, rect.h - x_axis_h - 22.0),
     )
 
     def px(v: float) -> float:
@@ -1609,17 +1609,16 @@ def _build_scatter_quadrant(
         ShapeIR(
             id=f"{prefix_id}_sq_ylabel",
             kind="textbox",
-            rect=Rect(rect.x, plot.y + plot.h * 0.25, y_axis_w - 4.0, plot.h * 0.5),
+            rect=Rect(plot.x, rect.y + 2.0, min(plot.w * 0.75, 340.0), 15.0),
             paragraphs=[
                 Paragraph.simple(
-                    y_label,
+                    f"^  {y_label}",
                     font_family=tokens.body_font,
-                    font_size=8.0,
+                    font_size=8.5,
                     bold=True,
                     color=tokens.text_primary,
-                    align="center",
+                    align="left",
                     space_after=0.0,
-                    line_spacing=1.1,
                 )
             ],
             valign="middle",

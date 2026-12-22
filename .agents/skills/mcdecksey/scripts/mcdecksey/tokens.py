@@ -460,6 +460,8 @@ class DesignTokens:
 
     theme: str = "modern_16x9"
     font_mode: str = "universal"
+    density_mode: str = "reading_first"  # reading_first (default McKinsey) | speaker_led
+    surface_mode: str = "crisp"  # crisp (#FFFFFF default) | warm_editorial (#FBFBFA)
     width_pt: float = 960.0
     height_pt: float = 540.0
     gslides_width_pt: float = 720.0
@@ -815,4 +817,37 @@ def apply_color_overrides(
     else:
         t.accent_on_dark = blend_hex(t.accent_cyan, "#FFFFFF", 0.45)
 
+    return t
+
+
+def apply_presentation_modes(
+    tokens: DesignTokens,
+    *,
+    density_mode: str | None = None,
+    surface_mode: str | None = None,
+) -> DesignTokens:
+    """Apply optional density_mode ('reading_first' | 'speaker_led') and surface_mode ('crisp' | 'warm_editorial')."""
+    t = tokens
+    if density_mode:
+        dm = density_mode.strip().lower()
+        if dm in ("reading_first", "speaker_led"):
+            t.density_mode = dm
+            if dm == "speaker_led":
+                if hasattr(t, "sizes") and isinstance(t.sizes, dict):
+                    t.sizes["body_primary"] = max(float(t.sizes.get("body_primary", 11.0)), 12.5)
+                    t.sizes["body_secondary"] = max(float(t.sizes.get("body_secondary", 9.5)), 10.5)
+                    t.sizes["action_title"] = max(float(t.sizes.get("action_title", 21.0)), 22.0)
+                    t.sizes["section_header"] = max(float(t.sizes.get("section_header", 13.0)), 14.0)
+    if surface_mode:
+        sm = surface_mode.strip().lower()
+        if sm in ("crisp", "warm_editorial"):
+            t.surface_mode = sm
+            if sm == "warm_editorial":
+                t.bg_light = "#FBFBFA"
+                t.surface_subtle = "#F4F3EF"
+                t.surface_muted = "#EAE8E1"
+                t.text_body = "#1A1A19"
+                t.rule_subtle = "#E5E4DF"
+                t.card_border = "#E2E0D8"
+                t.table_row_alt = "#F7F6F2"
     return t
