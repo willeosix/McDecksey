@@ -12,11 +12,13 @@ McDecksey is a standalone 16:9 strategy-consulting slide skill and dual-target c
 | `.agents/skills/mcdecksey/resources/slide_rules.md` | Visual engineering rules, grid coordinates, and 18 curated color presets (mirrored at root `slide_rules.md`) |
 | `.agents/skills/mcdecksey/resources/style_tokens.json` | Validated design tokens (mirrored at root `style_tokens.json`) |
 | `.agents/skills/mcdecksey/resources/style_tokens.schema.json` | JSON Schema Draft 2020-12 contract for `style_tokens.json` |
-| `.agents/skills/mcdecksey/scripts/build_deck.py` | Deck compiler CLI (`--spec`, `--palette`, `--language`, `--density`, `--surface`, `--workspace`, `--render-preview`, `--audition`, `--delete-default-slide`, `--validate`) |
+| `.agents/skills/mcdecksey/scripts/build_deck.py` | Deck compiler CLI (`--spec`, `--style-profile`, `--palette`, `--language`, `--density`, `--surface`, `--workspace`, `--render-preview`, `--audition`, `--delete-default-slide`, `--validate`) |
 | `.agents/skills/mcdecksey/scripts/extract_tokens.py` | PDF corpus design-token extractor CLI |
 | `.agents/skills/mcdecksey/scripts/inspect_deck.py` | Existing `.pptx` deck auditor (`audit`) and corporate `.pptx` theme extractor (`extract-style`) |
-| `.agents/skills/mcdecksey/examples/showcase_deck_spec.json` | 30-slide reference spec covering the 22 core consulting archetypes and 9 charts |
-| `tests/` | Permanent `pytest` regression suite (33 tests) |
+| `.agents/skills/mcdecksey/scripts/export_companions.py` | Print-ready Speaker Script & Executive/Research Pre-Read Memo HTML exporter |
+| `.agents/skills/mcdecksey/resources/profiles/` | Extensible reference style profiles (`mckinsey.json` default; ready for `bcg.json`) |
+| `docs/catalog.md` | Visual showcase gallery across 10 cross-domain topics, layouts, and palettes |
+| `tests/` | Permanent `pytest` regression suite (35 tests) |
 
 ## Routing by task
 

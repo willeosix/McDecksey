@@ -5,12 +5,15 @@
 McDecksey turns raw notes, executive briefs, and financial data into clean, editable **16:9 widescreen decks** for both **Microsoft PowerPoint (`.pptx`)** and **Google Slides** from a single JSON specification. Instead of fighting fragile slide templates or hand-positioning boxes, your agent recommends the right business frameworks first, compiles deterministic geometry onto a 12-column snap grid, and validates every slide for overlap and canvas bounds before you ever open the file.
 
 <p align="center">
-  <img src="docs/assets/slide_cover.png" alt="Thesis-Driven Dark Cover Slide" width="48%" />
-  <img src="docs/assets/slide_waterfall_bridge.png" alt="Waterfall EBITDA Bridge Exhibit" width="48%" />
+  <img src="docs/assets/showcase/01_cs_architecture_oceanic.png" alt="Computer Science Layered Architecture" width="48%" />
+  <img src="docs/assets/showcase/02_env_fishbone_earth.png" alt="Environmental Science Fishbone Diagram" width="48%" />
 </p>
 <p align="center">
-  <img src="docs/assets/slide_comparison_table.png" alt="Strategic Options Table with Harvey Balls" width="48%" />
-  <img src="docs/assets/slide_id_tam_progress.png" alt="Bahasa Indonesia TAM/SAM/SOM with Key Takeaway and Bottom Progress Bar" width="48%" />
+  <img src="docs/assets/showcase/06_app_pitch_serenity.png" alt="App Pitch Product Showcase" width="48%" />
+  <img src="docs/assets/showcase/08_id_swot_mint.png" alt="Bahasa Indonesia SWOT and TOWS" width="48%" />
+</p>
+<p align="center">
+  <a href="docs/catalog.md"><strong>Browse all 14 cross-domain showcase slides in the Visual Catalog -></strong></a>
 </p>
 
 ---
@@ -150,6 +153,17 @@ python .agents/skills/mcdecksey/scripts/extract_tokens.py \
   --output custom_tokens.json \
   --max-pages-per-deck 25 \
   --schema .agents/skills/mcdecksey/resources/style_tokens.schema.json
+```
+
+### 4. Export Companion Deliverables (Speaker Script & Pre-Read Memo)
+
+```bash
+python .agents/skills/mcdecksey/scripts/export_companions.py \
+  --spec deck_spec.json \
+  --preview-dir workspace/qa/preview \
+  --out-script workspace/output/speaker_script.html \
+  --out-memo workspace/output/preread_memo.html \
+  --embed-images
 ```
 
 ---
